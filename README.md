@@ -23,13 +23,13 @@
 ### 👨‍💻 Sobre Mim / About Me
 
 <p align="left">
-  👋 <b>Olá! Eu sou o Luiz Artur</b>, estudante de Ciência de Dados e Ciência da Computação na <b>Unifacisa</b>, apaixonado por desenvolvimento de software, inteligência artificial e criação de experiências web modernas, fluidas e interativas.
+  👋 <b>Olá! Eu sou o Luiz Artur</b>, estudante de Ciência da Computação na <b>UEPB</b> e de Inteligência Artificial na <b>Gran</b>, apaixonado por desenvolvimento de software, inteligência artificial e criação de experiências web modernas, fluidas e interativas.
 </p>
 
-- 🎓 **Formação:** Cursando Ciência da Computação e Ciência de Dados
+- 🎓 **Formação:** Ciência da Computação (UEPB) e Tecnólogo em Inteligência Artificial (Gran)
 - 🎯 **Foco:** Desenvolvimento Front-end / Full Stack, Python, Machine Learning e Engenharia de Software
-- 🌐 **Deploy do Portfólio no Ar:** [Clique aqui para acessar o projeto ao vivo 🚀](https://github.com/luiiz2/Meu-Portifolio)
-- 💬 **Idiomas:** Português (Nativo) e Inglês (Fluente)
+- 🌐 **Deploy do Portfólio no Ar:** [luiz-artur.vercel.app](https://luiz-artur.vercel.app)
+- 💬 **Idiomas:** Português (nativo), inglês básico e espanhol básico
 
 <!-- Dropdown com mais detalhes -->
 <details>
