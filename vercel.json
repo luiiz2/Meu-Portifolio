@@ -43,6 +43,10 @@
   ],
   "rewrites": [
     {
+      "source": "/portfolio",
+      "destination": "/index.html"
+    },
+    {
       "source": "/portifolio",
       "destination": "/index.html"
     }
