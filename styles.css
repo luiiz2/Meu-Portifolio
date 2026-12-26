@@ -84,20 +84,47 @@ nav a:hover, .contact-link:hover, .actions a:hover, .more:hover, .email a:hover,
 .tool { height: 44px; width: 44px; justify-content: center; border-radius: 6px; color: var(--muted) }
 .tool:not(:disabled):hover { background: #ffffff12 }
 
-/* Campo estelar estático, com menos contraste sob os textos. */
+/* O céu permanece estático. Só os pontos de luz variam de opacidade. */
 main { position: relative; isolation: isolate }
-main::before {
-  content: "";
+main::before, .twinkles {
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
+}
+main::before {
+  content: "";
   background: url("img/ceu.svg") center top / 1040px auto repeat;
   mask-image:
     linear-gradient(to right, #0008, #0002 13%, #0002 87%, #0008),
     radial-gradient(ellipse 55% 760px at 78% 0, black 24%, transparent 100%),
     linear-gradient(black, transparent 280px);
 }
+.twinkles i {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: radial-gradient(circle, #fff 0.6px, #fffa 1px, #fff2 2px, transparent 6px);
+  opacity: .4;
+  animation: twinkle var(--period) ease-in-out var(--offset) infinite;
+}
+.twinkles i:nth-child(1)  { left: 14%; top: 48px;  --period: 6.3s; --offset: -2s }
+.twinkles i:nth-child(2)  { left: 46%; top: 22px;  --period: 8.1s; --offset: -6s }
+.twinkles i:nth-child(3)  { left: 62%; top: 94px;  --period: 5.2s; --offset: -.6s }
+.twinkles i:nth-child(4)  { right: 9%; top: 61px;  --period: 7.4s; --offset: -3s }
+.twinkles i:nth-child(5)  { left: 2%;  top: 208px; --period: 9.2s; --offset: -7s }
+.twinkles i:nth-child(6)  { right: 2%; top: 257px; --period: 5.7s; --offset: -1s }
+.twinkles i:nth-child(7)  { left: 55%; top: 328px; --period: 6.9s; --offset: -5s }
+.twinkles i:nth-child(8)  { left: 1%;  top: 475px; --period: 7.8s; --offset: -4s }
+.twinkles i:nth-child(9)  { right: 1%; top: 32%;   --period: 6.6s; --offset: -2.5s }
+.twinkles i:nth-child(10) { left: 2%;  top: 51%;   --period: 8.6s; --offset: -1.5s }
+.twinkles i:nth-child(11) { right: 2%; top: 69%;   --period: 5.9s; --offset: -4.5s }
+.twinkles i:nth-child(12) { left: 1%;  top: 88%;   --period: 7.1s; --offset: -3.2s }
+@keyframes twinkle {
+  0%, 100% { opacity: .13 }
+  42% { opacity: .78 }
+}
+body:has(#game[open]) .twinkles i { animation-play-state: paused }
 
 /* Apresentação */
 .hero {
@@ -117,7 +144,7 @@ h1 {
   line-height: 1.03;
   margin-left: -.05em;
   font-weight: 800;
-  text-shadow: 0 0 .28em rgb(255 255 255 / 15%), 0 0 .62em rgb(255 255 255 / 12%);
+  text-shadow: 0 0 .21em rgb(255 255 255 / 22%), 0 0 .54em rgb(255 255 255 / 16%);
 }
 .role { font-weight: 500; font-size: clamp(1.3rem, 2.24vw, 2.2rem); letter-spacing: -.02em; margin-top: 5px }
 .location { font-size: clamp(.93rem, 1.35vw, 1.25rem); margin-top: 8px; gap: 10px; color: #e1e1df }
@@ -148,7 +175,7 @@ nav a[href="#contato"] .icon, .contact-link .icon,
 .actions a:first-child, #sobre strong, .email a, #contato .social a:hover {
   color: var(--accent);
 }
-.actions a:first-child, #sobre strong, .email a { text-shadow: 0 0 18px rgb(var(--light) / 20%) }
+.actions a:first-child, #sobre strong, .email a { text-shadow: 0 0 16px rgb(var(--light) / 38%) }
 :is(nav a[href="#contato"], .contact-link, .actions a, .email a, #contato .social a):is(:hover, :focus-visible) {
   color: #ffe0ab;
   text-shadow: 0 0 14px rgb(var(--light) / 55%);
@@ -194,18 +221,27 @@ h2 { font-size: clamp(1.7rem, 2.2vw, 2.2rem); font-weight: 550 }
 }
 .category { color: var(--muted); font-size: .92em }
 h3 { font-size: clamp(1.65rem, 2.4vw, 2.5rem); margin: 10px 0 16px; font-weight: 680 }
-.project p, .details, .stack dd { color: #c3c3c3; text-wrap: pretty }
+.project h3 {
+  text-shadow: 0 0 9px rgb(255 255 255 / 36%), 0 0 26px rgb(255 255 255 / 30%);
+}
+.project p, .details { color: #c3c3c3; text-wrap: pretty }
 .details { align-self: center; list-style: none; padding: 0 }
 .details li { position: relative; padding-left: 24px }
 .details li + li { margin-top: 10px }
 .details li::before { content: ""; width: 12px; position: absolute; top: .84em; left: 0; border-top: 1px solid #878787 }
 .tags { display: flex; list-style: none; padding: 0; align-items: center; flex-wrap: wrap; gap: 4px 0; font-size: .9em }
-.tags li:not(:last-child)::after { content: "·"; margin-inline: .6em; color: #969696 }
+.tech, .tags li, .stack dd {
+  color: #ffe3b7;
+  font-weight: 600;
+  text-shadow: 0 0 7px rgb(var(--light) / 42%), 0 0 17px rgb(var(--light) / 30%);
+}
+.tags li:not(:last-child)::after { content: "·"; margin-inline: .6em; color: #969696; text-shadow: none }
 .more { margin-top: 15px; font-weight: 650; font-size: 1.05rem }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 10% }
 .split p { margin-top: 22px }
 .stack { align-self: center }
 .stack dt { font-size: 1.13rem; font-weight: 750; margin-bottom: 2px }
+.stack dd { text-wrap: pretty; font-weight: 500 }
 .stack dd + dt { padding-top: 16px; border-top: 1px solid var(--line); margin-top: 16px }
 .email { margin-top: 16px; position: relative; gap: 6px }
 .email a { font-size: clamp(1rem, 1.75vw, 1.4rem); overflow-wrap: anywhere }
@@ -241,6 +277,7 @@ footer a { margin-left: auto }
   .enhanced nav { display: none; position: absolute; top: 100%; left: 0; width: 100%; padding: 8px var(--gap) 18px; background: var(--ground); border-bottom: 1px solid var(--line) }
   #menu[aria-expanded=true] + nav { display: flex }
   .hero { grid-template-columns: 1fr; padding: 0 0 48px; max-width: 520px }
+  .twinkles i:nth-child(7) { left: 83%; top: 147px }
   .portrait { position: relative; inset: auto; grid-row: 1; width: 100%; height: clamp(240px, 81vw, 395px); margin-bottom: -12px; mask-image: linear-gradient(to top,transparent 0%,black 15%) }
   main::before {
     background-size: 810px auto;

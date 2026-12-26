@@ -22,7 +22,7 @@
   <meta name="twitter:image:alt" content="Retrato de Luiz Artur">
   <link rel="icon" href="img/la.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
   <script src="script.js?v=3" defer></script>
 </head>
 <body>
@@ -40,6 +40,10 @@
     </div>
   </header>
   <main id="principal">
+    <div class="twinkles" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i>
+      <i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
     <section id="inicio" aria-labelledby="nome">
       <div class="wrap hero">
         <div class="intro">
@@ -51,7 +55,7 @@
           <img class="photo" src="img/foto.jpg" alt="Retrato de Luiz Artur" width="575" height="576" fetchpriority="high">
         </div>
         <div class="bio">
-          <p>Estudo Ciência da Computação na UEPB e Inteligência Artificial na Gran. Desenvolvo aplicações web, desktop e automações em TypeScript, React, Node.js e Python.</p>
+          <p>Estudo Ciência da Computação na UEPB e Inteligência Artificial na Gran. Desenvolvo aplicações web, desktop e automações em <span class="tech">TypeScript, React, Node.js e Python</span>.</p>
           <div class="buttons">
             <a class="button primary" href="#projetos">Ver projetos <svg class="icon" aria-hidden="true"><use href="img/icons.svg#arrow-down"></use></svg></a>
             <a class="contact-link" href="#contato">Contato <svg class="icon" aria-hidden="true"><use href="img/icons.svg#arrow-up-right"></use></svg></a>
@@ -162,7 +166,7 @@
       <div>
         <h2 id="sobre-titulo">Sobre mim</h2>
         <p>Trabalhei por dois anos com atendimento, ajudando usuários a resolver problemas técnicos.</p>
-        <p>Hoje curso Ciência da Computação na UEPB e Inteligência Artificial na Gran. Estou aprofundando meus estudos em APIs REST, Docker e bancos de dados.</p>
+        <p>Hoje curso Ciência da Computação na UEPB e Inteligência Artificial na Gran. Estou aprofundando meus estudos em <span class="tech">APIs REST, Docker e bancos de dados</span>.</p>
         <p>Busco minha primeira vaga como <strong>desenvolvedor júnior</strong>.</p>
       </div>
       <dl class="stack">
