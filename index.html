@@ -1,83 +1,278 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfólio de Luiz Artur - Software Developer. Conheça meus projetos, perfil do GitHub, LinkedIn e redes de contato.">
-    <meta name="author" content="Luiz Artur">
-    <meta name="theme-color" content="#050505">
-
-    <!-- Preconnect para carregar Google Fonts com máxima performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://luiz-artur.vercel.app/">
-
-    <!-- Open Graph / Meta tags para redes sociais e compartilhamento -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://luiz-artur.vercel.app/">
-    <meta property="og:title" content="Luiz Artur | Software Developer">
-    <meta property="og:description" content="Portfólio interativo de Luiz Artur - Software Developer. Conheça meus projetos e links de contato.">
-    <meta property="og:image" content="https://luiz-artur.vercel.app/img/foto.jpg">
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Luiz Artur | Software Developer">
-    <meta name="twitter:description" content="Portfólio interativo de Luiz Artur - Software Developer.">
-    <meta name="twitter:image" content="https://luiz-artur.vercel.app/img/foto.jpg">
-
-    <title>Luiz Artur - Software Developer</title>
-    <link rel="icon" type="image/jpeg" href="img/foto.jpg">
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luiz Artur · Desenvolvedor de Software</title>
+  <meta name="description" content="Aplicações web, desktop e automações de Luiz Artur, desenvolvedor de software em Campina Grande, PB. Conheça os projetos, tecnologias e formas de contato.">
+  <meta name="author" content="Luiz Artur">
+  <meta name="theme-color" content="#090e17">
+  <link rel="canonical" href="https://luiz-artur.vercel.app/">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://luiz-artur.vercel.app/">
+  <meta property="og:title" content="Luiz Artur · Desenvolvedor de Software">
+  <meta property="og:description" content="Aplicações web, desktop e automações de Luiz Artur, desenvolvedor de software em Campina Grande, PB. Conheça os projetos, tecnologias e formas de contato.">
+  <meta property="og:image" content="https://luiz-artur.vercel.app/img/foto.jpg">
+  <meta property="og:image:alt" content="Retrato de Luiz Artur">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Luiz Artur · Desenvolvedor de Software">
+  <meta name="twitter:description" content="Aplicações web, desktop e automações de Luiz Artur, desenvolvedor de software em Campina Grande, PB. Conheça os projetos, tecnologias e formas de contato.">
+  <meta name="twitter:image" content="https://luiz-artur.vercel.app/img/foto.jpg">
+  <meta name="twitter:image:alt" content="Retrato de Luiz Artur">
+  <link rel="icon" href="img/orbita.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script src="script.js?v=2" defer></script>
 </head>
 <body>
-    <header>
-        <img id="profile-photo" src="img/foto.jpg" alt="Foto de Luiz Artur" width="180" height="180" loading="eager">
-        <h1>Luiz Artur</h1>
-        <h3><span id="texto-digitado"></span><span class="cursor" aria-hidden="true">|</span></h3>
-    </header>
+  <a href="#principal" class="skip">Ir para o conteúdo</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#inicio"><img width="40" height="40" src="img/orbita.svg" alt="">Luiz Artur</a>
+      <button id="menu" class="tool" aria-expanded="false" aria-controls="nav" aria-label="Menu" hidden><svg class="icon" aria-hidden="true"><use href="img/icons.svg#menu"></use></svg></button>
+      <nav id="nav" aria-label="Principal">
+        <a href="#inicio" aria-current="location">Início</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+  <main id="principal">
+    <section id="inicio" aria-labelledby="nome">
+      <div class="wrap hero">
+        <div class="intro">
+          <h1 id="nome">Luiz Artur<span>.</span></h1>
+          <p class="role">Desenvolvedor de Software</p>
+          <p class="location"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#map-pin"></use></svg> Campina Grande, PB</p>
+        </div>
+        <div class="portrait">
+          <svg aria-hidden="true" class="orbits" viewBox="0 0 600 540" fill="none">
+            <g stroke="#8bbaff">
+              <ellipse cx="300" cy="270" rx="310" ry="162" transform="rotate(-32 300 270)" opacity=".36"/>
+              <circle cx="300" cy="270" r="251" stroke-dasharray="2 8" opacity=".32"/>
+              <path d="M41 269h16m486 0h16M300 11v16m0 486v16" opacity=".6"/>
+            </g>
+            <circle cx="40" cy="340" r="4" fill="#9ac4ff"/>
+            <circle cx="562" cy="192" r="3" fill="#c2daff"/>
+          </svg>
+          <img class="photo" src="img/foto.jpg" alt="Luiz Artur" width="575" height="576" fetchpriority="high">
+          <img class="planet" src="img/saturno.webp" width="720" height="500" alt="">
+        </div>
+        <div class="bio">
+          <p>Estudo Ciência da Computação na UEPB e Inteligência Artificial na Gran. Desenvolvo aplicações web, desktop e automações em TypeScript, React, Node.js e Python.</p>
+          <div class="buttons">
+            <a class="button primary" href="#projetos">Ver projetos <svg class="icon" aria-hidden="true"><use href="img/icons.svg#arrow-down"></use></svg></a>
+            <a class="button" href="#contato"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#mail"></use></svg> Contato</a>
+          </div>
+          <div class="social">
+          <a href="https://github.com/luiiz2" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#github"></use></svg> GitHub</a>
+          <a href="https://www.linkedin.com/in/luizartur20/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#linkedin"></use></svg> LinkedIn</a>
+          <a href="mailto:luizarturpombo13@gmail.com"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#mail"></use></svg> E-mail</a>
+        </div>
+        </div>
+      </div>
+    </section>
 
-    <main class="social-links">
-        <a href="https://www.linkedin.com/in/luizartur20/" target="_blank" rel="noopener noreferrer" class="social-button" aria-label="Acessar perfil de Luiz Artur no LinkedIn">
-            <img src="img/linkedin.png" alt="Ícone do LinkedIn" width="28" height="28" loading="lazy">
-            <span>LinkedIn</span>
-        </a>
-        
-        <a href="https://github.com/luiiz2" target="_blank" rel="noopener noreferrer" class="social-button" aria-label="Acessar repositórios de Luiz Artur no GitHub">
-            <img src="img/github.png" alt="Ícone do GitHub" width="28" height="28" loading="lazy">
-            <span>GitHub</span>
-        </a>
-        
-        <a href="https://www.instagram.com/mluiiz_/" target="_blank" rel="noopener noreferrer" class="social-button" aria-label="Acessar perfil de Luiz Artur no Instagram">
-            <img src="img/instagram.png" alt="Ícone do Instagram" width="28" height="28" loading="lazy">
-            <span>Instagram</span>
-        </a>
-    </main>
+    <section id="projetos" class="wrap section" aria-labelledby="projetos-titulo">
+      <div class="section-head">
+        <h2 id="projetos-titulo">Projetos em destaque</h2>
+        <div class="filters" role="group" aria-label="Filtrar projetos por categoria" hidden>
+          <button data-filter="all" aria-pressed="true">Todos</button>
+          <button data-filter="web" aria-pressed="false">Web &amp; PWA</button>
+          <button data-filter="desktop" aria-pressed="false">Desktop</button>
+          <button data-filter="auto" aria-pressed="false">Automação</button>
+        </div>
+      </div>
+      <p id="count" class="sr" role="status"></p>
+      <div class="projects">
+        <article class="project" data-category="web" aria-labelledby="lab-suporte">
+          <div class="overview">
+            <div class="category"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#monitor-smartphone"></use></svg> Web &amp; PWA</div>
+            <h3 id="lab-suporte">Lab de Suporte</h3>
+            <p>Guia para diagnóstico de suporte N1 e N2 pelo celular, mesmo sem internet. Cobre Windows 11, Linux, macOS, redes, Active Directory e Microsoft 365.</p>
+          </div>
+          <ul class="details">
+            <li>100 roteiros e 121 referências visuais disponíveis offline.</li>
+            <li>Sessão mantida em memória, sem gravar dados do usuário no aparelho.</li>
+            <li>116 testes com Vitest e Playwright, incluindo testes de ponta a ponta em CI.</li>
+          </ul>
+          <ul class="tags" aria-label="Tecnologias">
+            <li>React</li><li>TypeScript</li><li>PWA</li><li>Vitest</li><li>Playwright</li>
+          </ul>
+          <div class="actions">
+            <a href="https://lab-suporte.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Abrir app de Lab de Suporte">Abrir app <svg class="icon" aria-hidden="true"><use href="img/icons.svg#arrow-up-right"></use></svg></a>
+            <a href="https://github.com/luiiz2/lab-suporte" target="_blank" rel="noopener noreferrer" aria-label="Código de Lab de Suporte no GitHub"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#github"></use></svg> Código</a>
+          </div>
+        </article>
 
-    <footer class="portfolio-footer">
-        <p>© 2026 Luiz Artur • Software Developer</p>
-    </footer>
+        <article class="project" data-category="desktop" aria-labelledby="orbia">
+          <div class="overview">
+            <div class="category"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#orbit"></use></svg> Desktop</div>
+            <h3 id="orbia">Orbia</h3>
+            <p>Aplicativo offline para organizar videoaulas e PDFs em pastas locais. Retoma o vídeo do ponto em que você parou, sem telemetria.</p>
+          </div>
+          <ul class="details">
+            <li>Cofre portátil em SQLite com modo WAL e busca por texto completo via FTS5.</li>
+            <li>Streaming local por intervalos de bytes com respostas HTTP 206.</li>
+            <li>Indexação automática de módulos e acompanhamento do progresso.</li>
+          </ul>
+          <ul class="tags" aria-label="Tecnologias">
+            <li>Electron</li><li>React</li><li>TypeScript</li><li>SQLite</li><li>FTS5</li>
+          </ul>
+          <div class="actions">
+            <a href="https://github.com/luiiz2/orbia" target="_blank" rel="noopener noreferrer" aria-label="Código de Orbia no GitHub"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#github"></use></svg> Código</a>
+          </div>
+        </article>
 
-    <!-- Botão Limpar Desenho (aparece quando o usuário desenha na tela) -->
-    <button id="clear-drawing-btn" class="clear-drawing-btn" title="Limpar riscos da tela" aria-label="Limpar desenhos da tela">
-        🧹 <span>Limpar Tela</span>
-    </button>
-    
-    <!-- Botão Easter Egg do Pombo -->
-    <button id="pigeon-easter-egg" class="pigeon-btn" title="🐦 Jogar Pegue o Pombo!" aria-label="Jogar mini-game Pegue o Pombo">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M12 2C8 2 5 5 5 9c0 4 3 7 7 7s7-3 7-7c0-4-3-7-7-7z"/>
-            <circle cx="10" cy="9" r="1"/>
-            <circle cx="14" cy="9" r="1"/>
-            <path d="M8 13c1 2 3 3 4 3s3-1 4-3"/>
-        </svg>
-    </button>
-    
-    <!-- Áudio Oficial Pegue o Pombo MP3 -->
-    <audio id="pegue-pombo-audio" src="pegue-o-pombo.mp3" preload="auto" loop></audio>
+        <article class="project" data-category="web" aria-labelledby="paula-personalizados-3d">
+          <div class="overview">
+            <div class="category"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#box"></use></svg> Web &amp; PWA</div>
+            <h3 id="paula-personalizados-3d">Paula Personalizados 3D</h3>
+            <p>Site de um estúdio que cria esculturas, luminárias e miniaturas 3D personalizadas a partir de fotos.</p>
+          </div>
+          <ul class="details">
+            <li>Página otimizada para carregamento rápido e pedidos de orçamento.</li>
+            <li>Animações com GSAP para apresentar as peças.</li>
+            <li>50 testes com Vitest e análise com Oxlint na integração contínua.</li>
+          </ul>
+          <ul class="tags" aria-label="Tecnologias">
+            <li>React 19</li><li>TypeScript</li><li>Tailwind CSS</li><li>GSAP</li><li>Vite</li>
+          </ul>
+          <div class="actions">
+            <a href="https://paulapersonalizados3d.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Visitar site de Paula Personalizados 3D">Visitar site <svg class="icon" aria-hidden="true"><use href="img/icons.svg#arrow-up-right"></use></svg></a>
+            <a href="https://github.com/luiiz2/paula-personalizados-3d" target="_blank" rel="noopener noreferrer" aria-label="Código de Paula Personalizados 3D no GitHub"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#github"></use></svg> Código</a>
+          </div>
+        </article>
 
-    <script src="script.js"></script>
+        <article class="project" data-category="auto" aria-labelledby="simulacao-hermes-agent">
+          <div class="overview">
+            <div class="category"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#workflow"></use></svg> Automação</div>
+            <h3 id="simulacao-hermes-agent">Agent Gateway</h3>
+            <p>Gateway em Node.js que conecta Telegram e Instagram a um servidor persistente do OpenCode para operar comandos e agentes no PC a distância.</p>
+          </div>
+          <ul class="details">
+            <li>32 comandos locais com barra, sessões persistentes e streaming via SSE.</li>
+            <li>Acesso restrito a uma lista de usuários e confirmação de ações sensíveis.</li>
+            <li>Recuperação automática com watchdog e 88 testes em CI.</li>
+          </ul>
+          <ul class="tags" aria-label="Tecnologias">
+            <li>Node.js</li><li>JavaScript</li><li>Telegram API</li><li>SSE</li><li>CI</li>
+          </ul>
+          <div class="actions">
+            <a href="https://github.com/luiiz2/simulacao-hermes-agent" target="_blank" rel="noopener noreferrer" aria-label="Código de Agent Gateway no GitHub"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#github"></use></svg> Código</a>
+          </div>
+        </article>
+      </div>
+      <a class="more" href="https://github.com/luiiz2?tab=repositories" target="_blank" rel="noopener noreferrer">Outros repositórios no GitHub <svg class="icon" aria-hidden="true"><use href="img/icons.svg#arrow-up-right"></use></svg></a>
+    </section>
+
+    <section id="sobre" class="wrap section split" aria-labelledby="sobre-titulo">
+      <div>
+        <h2 id="sobre-titulo">Sobre mim</h2>
+        <p>Trabalhei por dois anos com atendimento, ajudando usuários a resolver problemas técnicos.</p>
+        <p>Hoje curso Ciência da Computação na UEPB e Inteligência Artificial na Gran. Estou aprofundando meus estudos em APIs REST, Docker e bancos de dados.</p>
+        <p>Busco minha primeira vaga como desenvolvedor júnior.</p>
+      </div>
+      <dl class="stack">
+        <dt>Frontend</dt><dd>React, TypeScript, HTML, CSS, Tailwind CSS, GSAP</dd>
+        <dt>Backend &amp; Dados</dt><dd>Node.js, APIs REST, SQLite, FTS5</dd>
+        <dt>Desktop &amp; Automação</dt><dd>Electron, Python, JavaScript, Telegram API</dd>
+        <dt>Qualidade &amp; Workflow</dt><dd>Vitest, Playwright, Oxlint, Git, Docker, CI</dd>
+      </dl>
+    </section>
+
+    <section id="contato" class="wrap section split" aria-labelledby="contato-titulo">
+      <div>
+        <h2 id="contato-titulo">Contato</h2>
+        <div class="email">
+          <a href="mailto:luizarturpombo13@gmail.com" id="address">luizarturpombo13@gmail.com</a>
+          <button class="tool" id="copy" aria-label="Copiar e-mail" title="Copiar e-mail" hidden><svg class="icon" aria-hidden="true"><use href="img/icons.svg#copy"></use></svg></button>
+          <span id="feedback" role="status"></span>
+        </div>
+      </div>
+      <div class="social">
+          <a href="https://github.com/luiiz2" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#github"></use></svg> GitHub</a>
+          <a href="https://www.linkedin.com/in/luizartur20/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#linkedin"></use></svg> LinkedIn</a>
+          <a href="https://www.instagram.com/mluiiz_/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#instagram"></use></svg> Instagram</a>
+        </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <small>© 2026 Luiz Artur</small>
+    <button class="tool" id="egg" aria-label="Jogar Pegue o Pombo" title="Pegue o Pombo" hidden><svg class="icon" aria-hidden="true"><use href="img/icons.svg#bird"></use></svg></button>
+    <a href="#inicio">Voltar ao topo <svg class="icon" aria-hidden="true"><use href="img/icons.svg#arrow-up"></use></svg></a>
+  </footer>
+
+  <dialog id="game" aria-labelledby="game-title">
+    <div class="game-bar">
+      <h2 id="game-title">Pegue o Pombo</h2>
+      <button class="tool" id="sound" aria-label="Efeitos sonoros" aria-pressed="true" title="Efeitos sonoros"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#volume-2"></use></svg></button>
+      <button class="tool" id="music" aria-label="Música" aria-pressed="false" title="Música"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#music"></use></svg></button>
+      <button class="tool" id="pause" aria-label="Pausar" title="Pausar (Esc)" disabled><svg class="icon" aria-hidden="true"><use href="img/icons.svg#pause"></use></svg></button>
+      <button class="tool" id="close" aria-label="Sair do jogo" title="Sair do jogo"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#x"></use></svg></button>
+    </div>
+    <div class="hud">
+      <div>Vidas<strong id="lives" role="img" aria-label="3 de 3"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#heart"></use></svg><svg class="icon" aria-hidden="true"><use href="img/icons.svg#heart"></use></svg><svg class="icon" aria-hidden="true"><use href="img/icons.svg#heart"></use></svg></strong></div>
+      <div>Pontos<strong id="score">0</strong></div>
+      <div>Combo<strong id="combo">0</strong></div>
+      <div>Recorde<strong id="best">0</strong></div>
+    </div>
+    <div class="clock" role="progressbar" aria-label="Tempo restante" aria-valuenow="100"><div></div></div>
+    <div class="arena">
+      <div class="field" tabindex="0" aria-label="Arena. Mova a mira com as setas ou WASD e capture com espaço." hidden>
+        <div id="pigeon" aria-hidden="true"><span></span></div>
+        <span class="aim" hidden></span>
+      </div>
+      <div class="panel" id="intro">
+        <img class="mascot" src="img/pombo.png" width="128" height="98" alt="">
+        <h3>Capture o pombo</h3>
+        <p>Clique ou toque no pombo antes que o tempo acabe. Um erro ou uma fuga custa uma vida e zera o combo.</p>
+        <p>Você começa com 100 pontos por captura. A cada três acertos seguidos, o multiplicador aumenta até 5×.</p>
+        <button class="button primary" id="start" autofocus><svg class="icon" aria-hidden="true"><use href="img/icons.svg#play"></use></svg> Iniciar partida</button>
+        <button class="plain ranking-open">Ver ranking</button>
+      </div>
+      <div class="panel" id="paused" hidden>
+        <h3>Partida pausada</h3>
+        <p id="progress"></p>
+        <button class="button primary" id="resume"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#play"></use></svg> Continuar</button>
+        <button class="plain" id="quit">Sair da partida</button>
+      </div>
+      <div class="panel" id="over" hidden>
+        <h3 id="result">Fim de jogo</h3>
+        <p id="total"></p>
+        <dl class="stats">
+          <div><dt>Capturas</dt><dd id="caught"></dd></div>
+          <div><dt>Precisão</dt><dd id="accuracy"></dd></div>
+          <div><dt>Maior combo</dt><dd id="streak"></dd></div>
+          <div><dt>Recorde</dt><dd id="record"></dd></div>
+        </dl>
+        <form id="save">
+          <label for="nick" class="sr">Seu nome no ranking</label>
+          <input id="nick" maxlength="20" placeholder="Seu nome" required pattern=".*\S.*" autocomplete="off">
+          <button class="button" type="submit">Salvar</button>
+        </form>
+        <p role="status" id="saved"></p>
+        <button class="button primary" id="again"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#rotate-ccw"></use></svg> Jogar de novo</button>
+        <button class="plain ranking-open">Ver ranking</button>
+      </div>
+      <div class="panel" id="ranking" hidden>
+        <h3>Ranking local</h3>
+        <div class="filters">
+          <button id="points" aria-pressed="true">Pontos</button>
+          <button id="history" aria-pressed="false">Histórico</button>
+        </div>
+        <p id="unit"></p>
+        <ol id="scores"></ol>
+        <button class="button" id="back">Voltar</button>
+      </div>
+    </div>
+    <div class="instructions">
+      <span>Setas ou WASD para mirar · Espaço para capturar · Esc para pausar ou sair</span>
+      <span>Toque no pombo para capturar. Use o botão de pausa para parar.</span>
+    </div>
+    <audio id="track" src="pegue-o-pombo.mp3" preload="none" loop></audio>
+  </dialog>
 </body>
 </html>
