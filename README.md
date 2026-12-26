@@ -42,7 +42,7 @@ O ranking guarda a melhor pontuação por nome em `pigeonPointsV2`. O recorde e 
 - [index.html](index.html) contém o conteúdo, as categorias, o diálogo do jogo e os metadados de SEO, Open Graph e Twitter Card.
 - [styles.css](styles.css) define a apresentação, os estados de interação, os tamanhos responsivos e a arena.
 - [script.js](script.js) gerencia navegação, filtros, cópia, simulação, controles, áudio e ranking.
-- [img](img/) contém a foto original, o pombo, os vetores e a cidade em pixel art gerada para o jogo. O navegador exibe `foto.jpg` em preto e branco com o filtro CSS `grayscale` e usa `recorte.svg` como máscara. Se substituir a selfie, ajuste o contorno da máscara para a nova foto. A trilha [pegue-o-pombo.mp3](pegue-o-pombo.mp3) é carregada sob demanda.
+- [img](img/) contém a foto original, o pombo, os vetores e a cidade em pixel art gerada para o jogo. O navegador exibe as cores originais de `foto.jpg` e usa `recorte.svg` para ocultar o fundo. As estrelas de `ceu.svg` ficam atrás do conteúdo. Se substituir a selfie, ajuste o contorno da máscara para a nova foto. A trilha [pegue-o-pombo.mp3](pegue-o-pombo.mp3) é carregada sob demanda.
 
 Para adicionar um projeto, edite um artigo em `#projetos`. Use a categoria `web`, `desktop` ou `auto` em `data-category` e mantenha o identificador do título único. Ao trocar imagens com cache imutável, use um novo nome de arquivo.
 

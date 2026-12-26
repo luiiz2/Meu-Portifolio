@@ -84,26 +84,30 @@ nav a:hover, .contact-link:hover, .actions a:hover, .more:hover, .email a:hover,
 .tool { height: 44px; width: 44px; justify-content: center; border-radius: 6px; color: var(--muted) }
 .tool:not(:disabled):hover { background: #ffffff12 }
 
+/* Campo estelar estático, com menos contraste sob os textos. */
+main { position: relative; isolation: isolate }
+main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("img/ceu.svg") center top / 1040px auto repeat;
+  mask-image:
+    linear-gradient(to right, #0008, #0002 13%, #0002 87%, #0008),
+    radial-gradient(ellipse 55% 760px at 78% 0, black 24%, transparent 100%),
+    linear-gradient(black, transparent 280px);
+}
+
 /* Apresentação */
 .hero {
   position: relative;
   isolation: isolate;
-  background: var(--ground);
   min-height: clamp(570px, 49.5vw, 770px);
   display: grid;
   align-content: center;
   grid-template-columns: 53% 47%;
   padding-block: 76px;
-}
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 28% 47%;
-  background: url("img/estrelas.svg") 68% 34% / 1080px;
-  filter: grayscale(1);
-  opacity: .44;
-  z-index: -2;
-  pointer-events: none;
 }
 .intro, .bio { grid-column: 1 }
 h1, h2, h3 { line-height: 1.1; text-wrap: balance; letter-spacing: -.035em }
@@ -168,7 +172,6 @@ nav a[href="#contato"] .icon, .contact-link .icon,
   height: 100%;
   object-fit: contain;
   object-position: right bottom;
-  filter: grayscale(100%);
   mask: url("img/recorte.svg") right bottom / contain no-repeat;
 }
 
@@ -239,7 +242,10 @@ footer a { margin-left: auto }
   #menu[aria-expanded=true] + nav { display: flex }
   .hero { grid-template-columns: 1fr; padding: 0 0 48px; max-width: 520px }
   .portrait { position: relative; inset: auto; grid-row: 1; width: 100%; height: clamp(240px, 81vw, 395px); margin-bottom: -12px; mask-image: linear-gradient(to top,transparent 0%,black 15%) }
-  .hero::before { inset: 0 0 53% }
+  main::before {
+    background-size: 810px auto;
+    mask-image: linear-gradient(black 180px, #0003 460px);
+  }
   h1 { font-size: min(18vw, 6.6rem) }
   .role { font-size: clamp(1.15rem,5.4vw,1.6rem); margin-top: 6px }
   .location { font-size: .91rem; margin-top: 3px; gap: 6px }
