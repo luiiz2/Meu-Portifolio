@@ -117,9 +117,33 @@ function gameAudio() {
   const track = $("#track");
   const music = $("#music");
   const sound = $("#sound");
-  let context;
+  let context, effects, backing;
   let playing = false;
   track.volume = .24;
+
+  function toggle(button, enabled) {
+    button.setAttribute("aria-pressed", String(enabled));
+    write("pigeonAudio:" + button.id, String(enabled));
+  }
+  for (const button of [music, sound]) {
+    button.setAttribute("aria-pressed", read("pigeonAudio:" + button.id, "true") === "true");
+  }
+
+  function unlock() {
+    if (!window.AudioContext) return;
+    if (!context) {
+      context = new AudioContext();
+      effects = context.createGain();
+      effects.connect(context.destination);
+      // O ganho da trilha também funciona em dispositivos que ignoram audio.volume.
+      backing = context.createGain();
+      backing.gain.value = .21;
+      backing.connect(context.destination);
+      context.createMediaElementSource(track).connect(backing);
+      track.volume = 1;
+    }
+    if (context.state === "suspended") context.resume().catch(() => {});
+  }
 
   function syncMusic() {
     if (!playing || music.ariaPressed !== "true") return track.pause();
@@ -128,39 +152,55 @@ function gameAudio() {
     });
   }
 
-  function unlock() {
-    if (!window.AudioContext || sound.ariaPressed !== "true") return;
-    context ??= new AudioContext();
-    if (context.state === "suspended") context.resume().catch(() => {});
-  }
-
-  function beep(hz, end, duration = .14, delay = 0) {
+  // Ataque arredondado e uma harmônica curta dão corpo à nota sem apito contínuo.
+  function note(hz, delay = 0, volume = .1, duration = .19, glide = 1) {
     if (!context || sound.ariaPressed !== "true") return;
-    const start = context.currentTime + delay;
-    const oscillator = context.createOscillator();
-    const gain = context.createGain();
-    oscillator.type = "sine";
-    oscillator.frequency.setValueAtTime(hz, start);
-    oscillator.frequency.exponentialRampToValueAtTime(end, start + duration);
-    gain.gain.setValueAtTime(.001, start);
-    gain.gain.linearRampToValueAtTime(.095, start + .009);
-    gain.gain.exponentialRampToValueAtTime(.001, start + duration);
-    oscillator.connect(gain).connect(context.destination);
-    oscillator.start(start);
-    oscillator.stop(start + duration);
+    const at = context.currentTime + delay;
+    function voice(freq, level, length) {
+      const osc = context.createOscillator();
+      const gain = context.createGain();
+      osc.frequency.setValueAtTime(freq, at);
+      osc.frequency.exponentialRampToValueAtTime(freq * glide, at + length * .65);
+      gain.gain.setValueAtTime(0, at);
+      gain.gain.linearRampToValueAtTime(level, at + .005);
+      gain.gain.exponentialRampToValueAtTime(.0001, at + length);
+      osc.connect(gain).connect(effects);
+      osc.start(at);
+      osc.stop(at + length);
+    }
+    voice(hz, volume, duration);
+    voice(hz * 2.01, volume * .32, duration * .48);
   }
 
   music.onclick = () => {
-    music.setAttribute("aria-pressed", music.ariaPressed !== "true");
+    toggle(music, music.ariaPressed !== "true");
+    unlock();
     syncMusic();
   };
   sound.onclick = () => {
-    sound.setAttribute("aria-pressed", sound.ariaPressed !== "true");
+    toggle(sound, sound.ariaPressed !== "true");
     unlock();
-    beep(490, 660);
+    if (effects) effects.gain.setTargetAtTime(sound.ariaPressed === "true" ? 1 : 0, context.currentTime, .006);
+    note(523);
   };
   return {
-    beep,
+    start() {
+      track.currentTime = 0;
+      note(392);
+      note(523, .085);
+    },
+    capture(combo, boosted, last) {
+      const pitch = [330, 392, 440, 523, 587, 659][(combo - 1) % 6];
+      note(190, 0, .105, .085, .67);
+      note(pitch, .01, .135, .24, 1.04);
+      if (boosted) {
+        note(659, .09, .085);
+        note(784, .17, .09, .32);
+      } else if (last) note(pitch * 1.5, .073, .055);
+    },
+    miss() { note(220, 0, .14, .21, .7); note(147, .095, .11, .18, .78); },
+    warning() { note(294, 0, .085, .1); note(294, .14, .065, .1); },
+    finish() { note(392); note(330, .13); note(262, .26, .1, .49); },
     play(active) {
       playing = active;
       if (active) unlock();
@@ -244,7 +284,7 @@ function pigeonGame() {
     if (seconds !== wave.seconds) {
       wave.seconds = seconds;
       $("#time").textContent = seconds.toFixed(1).replace(".", ",") + " s";
-      if (seconds === 1) audio.beep(392, 330, .09);
+      if (seconds === 1) audio.warning();
     }
   }
 
@@ -258,7 +298,7 @@ function pigeonGame() {
     reset();
     show("play");
     spawn();
-    audio.beep(340, 680);
+    audio.start();
   }
 
   function spawn() {
@@ -407,7 +447,7 @@ function pigeonGame() {
     game.lives--;
     game.combo = 0;
     feedback(expired ? "Tempo esgotado" : "−1 vida", x, y, false);
-    audio.beep(260, 80, .24);
+    audio.miss();
     if (expired || !game.lives) {
       clearBirds();
       wave.delay = .66;
@@ -443,10 +483,7 @@ function pigeonGame() {
     }
     wave.grace = .15;
     if (!birds.length) wave.delay = .36;
-    const note = [523, 659, 784, 1047, 1319, 1568][(game.combo - 1) % 6];
-    audio.beep(note * .88, note, .16);
-    if (!birds.length) audio.beep(note, note * 1.5, .14, .075);
-    if (boosted) audio.beep(730, 1140, .18, .08);
+    audio.capture(game.combo, boosted, !birds.length);
     updateHUD();
   }
 
@@ -470,7 +507,7 @@ function pigeonGame() {
 
   function finish() {
     show("over", "#again");
-    audio.beep(240, 110, .35);
+    audio.finish();
     $("#rounds").textContent = "Revoada " + game.round;
     $("#result").textContent = game.score > game.previousBest ? "Novo recorde!" : "Fim de jogo";
     $("#total").textContent = number(game.score) + " pontos";
