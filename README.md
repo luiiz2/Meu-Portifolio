@@ -27,13 +27,14 @@ O site não precisa de instalação de pacotes, compilação ou variáveis de am
 
 ## Pegue o Pombo
 
-O pequeno pássaro no rodapé abre a arena. A contagem começa em **Iniciar partida**.
+O pequeno pássaro no rodapé abre a arena. Para ir direto ao jogo, acrescente `#pegue-o-pombo` à URL ao abrir a página. O tempo começa a contar ao selecionar **Jogar**.
 
 - Use o botão principal do mouse ou toque na tela para capturar. A primeira revoada tem um pombo. A segunda e a terceira têm dois. A partir da quarta, há três. Capture todos em qualquer ordem antes de acabar o tempo.
 - A partida começa com três vidas. Um erro custa uma vida e interrompe a sequência. Se o tempo acabar, a revoada incompleta custa uma vida, independentemente de quantos pombos sobraram.
 - As primeiras três capturas valem 100 pontos cada. A cada três acertos consecutivos, o multiplicador das próximas capturas sobe um nível, até 5×. A precisão é a proporção de tentativas que acertaram o pombo. Fugas sem tentativa ficam fora do cálculo.
-- Esc pausa a partida e, na pausa, fecha o jogo. Sair da aba também pausa. Efeitos sintetizados com Web Audio e música têm controles independentes.
-- A velocidade aumenta com o progresso. O relógio dá tempo extra às revoadas maiores. O movimento usa o intervalo entre quadros de `requestAnimationFrame`. A preferência de redução de movimento desativa as partículas, a vibração e o movimento das asas.
+- O medidor abaixo do combo mostra o progresso até o próximo multiplicador. A fração ao lado da revoada indica quantos pombos já foram capturados nessa rodada. Os cachecóis identificam os pombos e todos valem a mesma pontuação.
+- Use o botão de pausa ou Esc para pausar. Na pausa, Esc fecha o jogo. Sair da aba também pausa. Efeitos sintetizados com Web Audio e música têm controles independentes.
+- A velocidade aumenta com o progresso. O relógio dá tempo extra às revoadas maiores. As rotas alternam entre arcos e voos em faixas separadas. Cada acerto desacelera os outros pombos por 220 ms sem parar o relógio. A mira aceita o corpo e as asas do SVG, com tolerância maior ao toque. O movimento usa o intervalo entre quadros de `requestAnimationFrame`. A preferência de redução de movimento desativa as partículas, a vibração e o movimento das asas.
 
 O ranking guarda a melhor pontuação por nome em `pigeonPointsV2`. O recorde e o último nome usam `pigeonBestV2` e `pigeonNameV2`. A aba **Histórico** lê `pigeonLeaderboard` e `pigeonHighScore` sem alterar os dados anteriores. Os dados são locais a cada navegador e origem. Um preview da Vercel não compartilha o histórico do domínio de produção.
 
@@ -41,9 +42,9 @@ O ranking guarda a melhor pontuação por nome em `pigeonPointsV2`. O recorde e 
 
 - [index.html](index.html) contém o conteúdo, as categorias, o diálogo do jogo e os metadados de SEO, Open Graph e Twitter Card.
 - [styles.css](styles.css) define a apresentação, os estados de interação, os tamanhos responsivos e a arena.
-  A iluminação dos títulos e das tecnologias é fixa. O CSS varia a opacidade de 12 estrelas em ciclos independentes, pausa o efeito quando o jogo abre e respeita a preferência por movimento reduzido.
+  A iluminação dos títulos é fixa. Os nomes das tecnologias aparecem sem sombra. O CSS varia a opacidade de 12 estrelas em ciclos independentes, pausa o efeito quando o jogo abre e respeita a preferência por movimento reduzido.
 - [script.js](script.js) gerencia navegação, filtros, cópia, simulação, controles, áudio e ranking.
-- [img](img/) contém a foto original, o pombo, os vetores e a cidade em pixel art gerada para o jogo. O navegador exibe as cores originais de `foto.jpg` e usa `recorte.svg` para ocultar o fundo. As estrelas de `ceu.svg` ficam atrás do conteúdo. Se substituir a selfie, ajuste o contorno da máscara para a nova foto. A trilha [pegue-o-pombo.mp3](pegue-o-pombo.mp3) é carregada sob demanda.
+- [img](img/) contém a foto original, a mira, os ícones e o cenário ilustrado `telhados.webp`. A arte anterior em `cidade.webp` e o pombo original em `pombo.png` foram preservados. O novo personagem é um SVG em `index.html`. O jogo reutiliza o desenho da abertura e anima as partes em CSS. O navegador exibe as cores originais de `foto.jpg` e usa `recorte.svg` para ocultar o fundo. As estrelas de `ceu.svg` ficam atrás do conteúdo. Se substituir a selfie, ajuste o contorno da máscara para a nova foto. A trilha [pegue-o-pombo.mp3](pegue-o-pombo.mp3) é carregada sob demanda.
 
 Para adicionar um projeto, edite um artigo em `#projetos`. Use a categoria `web`, `desktop` ou `auto` em `data-category` e mantenha o identificador do título único. Ao trocar imagens com cache imutável, use um novo nome de arquivo.
 
@@ -56,4 +57,4 @@ Para adicionar um projeto, edite um artigo em `#projetos`. Use a categoria `web`
 
 ## Licenças
 
-Código sob [licença MIT](LICENSE). As fontes [Manrope](fonts/OFL.txt) e [Silkscreen](fonts/Silkscreen-OFL.txt) são distribuídas sob a SIL Open Font License. Os ícones de interface do Lucide seguem as [licenças incluídas](img/lucide-LICENSE.txt).
+Código sob [licença MIT](LICENSE). As fontes [Manrope](fonts/OFL.txt), [Lilita One](fonts/Lilita-OFL.txt) e [Silkscreen](fonts/Silkscreen-OFL.txt) são distribuídas sob a SIL Open Font License. Os ícones de interface do Lucide seguem as [licenças incluídas](img/lucide-LICENSE.txt).

@@ -22,8 +22,8 @@
   <meta name="twitter:image:alt" content="Retrato de Luiz Artur">
   <link rel="icon" href="img/la.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=6">
-  <script src="script.js?v=3" defer></script>
+  <link rel="stylesheet" href="styles.css?v=7">
+  <script src="script.js?v=4" defer></script>
 </head>
 <body>
   <a href="#principal" class="skip">Ir para o conteúdo</a>
@@ -200,8 +200,42 @@
   </footer>
 
   <dialog id="game" aria-labelledby="game-title">
+    <!-- Partes reutilizadas pelo mascote e pelos alvos da arena. -->
+    <svg class="parts" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <g id="cup" stroke-linejoin="round" stroke="#241f36" stroke-width="1.6" fill="#ffb22b">
+          <path d="M7 5H2q0 9 8 9M17 5h5q0 9-8 9M10 13v5l-4 2v2h12v-2l-4-2v-5"/>
+          <path fill="#ffe073" d="M5 2h14q0 13-7 13T5 2Z"/>
+          <path fill="white" stroke="none" d="M7 4h3l-1 6z"/>
+        </g>
+        <g id="wing">
+          <path fill="#a5bde3" d="M126 102Q96 54 16 39Q2 39 20 59L32 70Q3 62 24 85L39 96Q15 92 38 113L53 121Q40 128 66 139Q63 146 89 150Q122 159 130 126Z"/>
+          <path fill="#566a9f" stroke="none" d="M124 110Q83 128 19 53L47 87L25 81L59 110L39 109L68 129L56 127Q88 149 116 147Z"/>
+          <path fill="#d8eafa" d="M126 103Q95 64 47 57Q35 61 72 86Q43 75 73 103Q59 106 87 122Q84 132 118 141Z"/>
+          <path fill="#829cd0" stroke="none" d="M114 96Q85 66 53 61L92 90L73 86L96 108L78 104L100 120L90 121L115 134Z"/>
+          <path fill="#536599" d="M126 94Q108 76 85 77Q81 80 99 95Q83 96 103 112Q100 123 119 128Z"/>
+          <path fill="none" stroke="#fff8dc" stroke-width="4" d="M22 45Q61 52 86 67"/>
+        </g>
+        <g id="eye">
+          <ellipse rx="23" ry="26" fill="#fffbee"/>
+          <ellipse rx="14.5" ry="19" cx="4" cy="1" fill="#17213b" stroke-width="2"/>
+          <path d="M-7 9Q6 24 16 7Q12 23 0 18Z" fill="#448397" stroke="none"/>
+          <circle cx="0" cy="-7" r="6" fill="white" stroke="none"/>
+          <circle cx="10" cy="3" r="2.8" fill="white" stroke="none"/>
+        </g>
+        <g id="lens">
+          <ellipse rx="25" ry="21" fill="#e87523"/>
+          <ellipse rx="24" ry="19" cy="-3" fill="#ffcd48" stroke-width="3"/>
+          <ellipse rx="17" ry="13" cy="-3" fill="#243458" stroke-width="3"/>
+          <path d="M-16 -4Q-14 -16 1 -15L-11 5Q-14 4 -16 -4M5 -15L10 -13L-3 8L-8 7Z" fill="#68e0e6" stroke="none"/>
+          <path d="M-11 -10L-6 -12" stroke="white" stroke-width="3"/>
+        </g>
+      </defs>
+    </svg>
+    <div class="horizon" aria-hidden="true"></div>
+    <h2 id="game-title" class="sr">Pegue o Pombo</h2>
     <div class="game-bar">
-      <h2 id="game-title">Pegue o Pombo</h2>
+      <div class="personal" role="img" title="Recorde"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#cup"/></svg><span id="personal"></span></div>
       <button class="tool" id="sound" aria-label="Efeitos sonoros" aria-pressed="true" title="Efeitos sonoros"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#volume-2"></use></svg></button>
       <button class="tool" id="music" aria-label="Música" aria-pressed="false" title="Música"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#music"></use></svg></button>
       <button class="tool" id="pause" aria-label="Pausar" title="Pausar (Esc)" disabled><svg class="icon" aria-hidden="true"><use href="img/icons.svg#pause"></use></svg></button>
@@ -212,30 +246,80 @@
         <div class="hud">
           <div>Vidas<strong id="lives" role="img" aria-label="3 de 3"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#heart"></use></svg><svg class="icon" aria-hidden="true"><use href="img/icons.svg#heart"></use></svg><svg class="icon" aria-hidden="true"><use href="img/icons.svg#heart"></use></svg></strong></div>
           <div>Pontos<strong id="score">0</strong></div>
-          <div>Combo<strong id="combo">0</strong></div>
+          <div>Combo<strong id="combo">0</strong><span class="meter" aria-hidden="true"><i></i><i></i><i></i></span></div>
           <div>Recorde<strong id="best">0</strong></div>
         </div>
         <div class="wave">
-          <span id="wave"></span>
+          <span id="wave"></span><span id="remaining"></span>
           <div class="clock" role="progressbar" aria-label="Tempo da revoada" aria-valuenow="100"><div></div></div>
           <span id="time"></span>
         </div>
       </div>
       <div class="field" hidden></div>
       <div class="panel" id="intro">
-        <div class="pigeon mascot" aria-hidden="true"><span></span></div>
-        <h3>Pegue o <span>Pombo</span></h3>
-        <p>Clique ou toque nos pombos antes que o tempo acabe. Um erro ou uma revoada incompleta custa uma vida.</p>
-        <button class="button primary" id="start" autofocus><svg class="icon" aria-hidden="true"><use href="img/icons.svg#play"></use></svg> Iniciar partida</button>
-        <button class="plain ranking-open">Ver ranking</button>
+        <div class="cover">
+        <div class="pigeon mascot" aria-hidden="true">
+          <svg viewBox="0 0 320 236" fill="none" stroke="#151e3c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+            <g class="tail" fill="#6173a6">
+              <path d="M145 162L111 201Q109 212 133 210Q145 226 159 211Q182 221 183 204L172 163Z"/>
+              <path d="M133 210L146 187M159 211L159 191"/>
+              <path d="M126 190Q146 208 178 192" stroke-width="10" stroke="#30395f"/>
+            </g>
+            <use class="wing" href="#wing"/>
+            <g transform="translate(320 0) scale(-1 1)"><use class="wing" href="#wing"/></g>
+            <g fill="#ff9945">
+              <path d="M138 174L129 191Q113 186 112 198L123 200Q119 215 131 208L139 200Q153 203 149 192L148 182Z"/>
+              <path d="M187 182L192 193Q177 207 197 205Q211 219 210 202Q229 198 205 189L198 175Z"/>
+            </g>
+            <path fill="#8794c1" d="M114 94Q76 175 132 191Q199 211 217 161Q226 134 206 92Z"/>
+            <path fill="#d6e3f6" stroke="none" d="M130 180Q107 160 123 127L204 117Q235 188 162 190Z"/>
+            <path fill="#fffae7" stroke="none" d="M163 183Q188 176 186 153L210 138Q221 175 163 183Z"/>
+            <path d="M158 157l6 6 6-5m-29 8 5 5 5-4" stroke="#899fcd" stroke-width="3"/>
+            <g class="scarf" fill="var(--scarf)">
+              <path d="M123 115C95 114 82 162 46 145L58 163L39 172Q76 190 108 148L132 135Z"/>
+              <path d="M120 122Q75 108 59 134L75 133L68 146Q93 130 122 143Z"/>
+              <path d="M53 169Q75 171 87 157" stroke="white" stroke-opacity=".6" stroke-width="3"/>
+            </g>
+            <path fill="var(--scarf)" d="M112 103Q97 118 109 139Q128 155 181 143Q222 133 210 106Z"/>
+            <path fill="none" stroke="#68214b" stroke-opacity=".5" d="M115 127Q137 144 190 129"/>
+            <g class="head">
+              <path fill="#536ba0" d="M110 92Q90 38 139 27Q118 13 149 19Q142 3 167 19Q183 8 179 24Q235 32 218 92L221 107Q205 120 193 120L196 125L167 130L162 136L132 126L127 130L107 110Z"/>
+              <path stroke="none" fill="#31b6b1" d="M112 91Q137 117 179 102L215 86L216 105L186 119L189 123L163 129L130 119L127 124L112 109Z"/>
+              <path stroke="none" fill="#a1f7d9" d="M167 123L210 96L211 104L187 114L188 118Z"/>
+              <path stroke="none" fill="#433b88" d="M111 85L139 110L127 107L136 119L114 105Z"/>
+              <path fill="#ad5423" d="M105 56L217 44L220 66L106 75Z"/>
+              <g class="eyes">
+                <use href="#eye" x="142" y="84"/>
+                <g transform="translate(194 80) scale(-.94 .96)"><use href="#eye"/></g>
+              </g>
+              <path fill="#e57628" d="M153 97Q170 128 185 96Z" stroke-width="4"/>
+              <path fill="#ffcb4b" d="M150 97Q167 72 187 95L170 102Z" stroke-width="4"/>
+              <path d="M162 92L167 89" stroke="#fff5ae" stroke-width="3"/>
+              <g transform="rotate(-6 164 42)">
+                <path fill="#ffbd39" d="M149 43Q163 30 177 43L178 53Q165 44 149 53Z"/>
+                <use href="#lens" x="133" y="45"/>
+                <use href="#lens" x="193" y="45"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+          <h3><span>Pegue o</span> Pombo</h3>
+        </div>
+        <p>Clique ou toque em todos os pombos.<br>Se errar ou o tempo acabar, perde uma vida.</p>
+        <div class="choices">
+          <button class="button primary" id="start" autofocus><svg class="icon" aria-hidden="true"><use href="img/icons.svg#play"></use></svg> Jogar</button>
+          <button class="button ranking-open"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#cup"/></svg> Ranking</button>
+        </div>
       </div>
       <div class="panel" id="paused" hidden>
-        <h3>Partida pausada</h3>
+        <h3>Pausa</h3>
         <p id="progress"></p>
+        <p>Vale 100 pontos por pombo. A cada três acertos seguidos, o multiplicador sobe até 5×.</p>
         <button class="button primary" id="resume"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#play"></use></svg> Continuar</button>
         <button class="plain" id="quit">Sair da partida</button>
       </div>
       <div class="panel" id="over" hidden>
+        <svg class="trophy" viewBox="0 0 24 24" aria-hidden="true"><use href="#cup"/></svg>
         <h3 id="result">Fim de jogo</h3>
         <p id="total"></p>
         <p id="rounds"></p>
@@ -255,6 +339,7 @@
         <button class="plain ranking-open">Ver ranking</button>
       </div>
       <div class="panel" id="ranking" hidden>
+        <svg class="trophy" viewBox="0 0 24 24" aria-hidden="true"><use href="#cup"/></svg>
         <h3>Ranking local</h3>
         <div class="filters">
           <button id="points" aria-pressed="true">Pontos</button>

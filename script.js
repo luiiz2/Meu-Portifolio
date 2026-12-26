@@ -213,12 +213,20 @@ function pigeonGame() {
     return game.shots ? Math.round(game.hits / game.shots * 100) + "%" : "—";
   }
 
+  function updateBest() {
+    $("#best").textContent = number(best);
+    $("#personal").textContent = number(best);
+    $(".personal").setAttribute("aria-label", "Recorde de " + number(best) + " pontos");
+  }
+
   function updateHUD() {
     all("#lives .icon").forEach((icon, i) => icon.classList.toggle("lost", i >= game.lives));
     $("#lives").setAttribute("aria-label", game.lives + " de 3");
     $("#score").textContent = number(game.score);
     $("#combo").textContent = game.combo + " · " + multiplier() + "×";
-    $("#best").textContent = number(best);
+    updateBest();
+    $("#remaining").textContent = wave.caught + "/" + wave.count;
+    all(".meter i").forEach((pip, i) => pip.classList.toggle("on", multiplier() === 5 || i < game.combo % 3));
     $("#wave").textContent = "Revoada " + game.round;
   }
 
@@ -227,8 +235,17 @@ function pigeonGame() {
     const fraction = left / wave.duration;
     bar.style.transform = "scaleX(" + fraction + ")";
     bar.classList.toggle("urgent", fraction < .25);
-    clock.setAttribute("aria-valuenow", Math.round(fraction * 100));
-    $("#time").textContent = left.toFixed(1).replace(".", ",") + " s";
+    const percent = Math.round(fraction * 100);
+    if (percent !== wave.percent) {
+      wave.percent = percent;
+      clock.setAttribute("aria-valuenow", percent);
+    }
+    const seconds = Math.ceil(left * 10) / 10;
+    if (seconds !== wave.seconds) {
+      wave.seconds = seconds;
+      $("#time").textContent = seconds.toFixed(1).replace(".", ",") + " s";
+      if (seconds === 1) audio.beep(392, 330, .09);
+    }
   }
 
   function reset() {
@@ -246,51 +263,68 @@ function pigeonGame() {
 
   function spawn() {
     game.round++;
-    const level = 1 - Math.exp(-game.hits / 18);
+    const level = 1 - Math.exp(-game.hits / 22);
     const count = game.round === 1 ? 1 : game.round <= 3 ? 2 : 3;
     wave = {
-      flight: 0,
-      duration: 5.2 - 3.1 * level + (count - 1) * 1.05,
-      elapsed: 0,
-      delay: 0,
-      grace: 0,
-      angle: Math.random() * Math.PI * 2,
-      speed: (.64 + level * .89) * (Math.random() < .5 ? 1 : -1),
-      pattern: game.round % 3
+      count, level, caught: 0, flight: 0, elapsed: 0, delay: 0, grace: 0, slow: 0,
+      duration: 5.2 - 3.25 * level + (count - 1) * .92,
+      phase: count === 1 ? 0 : Math.random() * Math.PI * 2,
+      speed: (.78 + 1.05 * level) * (Math.random() < .5 ? 1 : -1),
+      pattern: (game.round - 1) % 4,
+      seconds: null, percent: null
     };
+    dialog.dataset.sky = Math.floor((game.round - 1) / 4) % 3;
     for (let i = 0; i < count; i++) {
-      const element = document.createElement("div");
-      element.className = "pigeon";
-      element.append(document.createElement("span"));
-      element.style.setProperty("--offset", -i * .14 + "s");
+      const element = $(".mascot").cloneNode(true);
+      element.classList.remove("mascot");
+      element.style.setProperty("--offset", -i * .16 + "s");
+      element.style.setProperty("--scarf", ["#ff443e", "#ffbd19", "#59e6bd"][i]);
       field.append(element);
-      birds.push({element, phase: i * 2 * Math.PI / count});
+      birds.push({element, index: i});
     }
     updateHUD();
     fly();
     timer();
   }
 
-  // A posição é função do tempo da revoada. Capturar um alvo não desloca os demais.
+  // As rotas usam o índice de nascimento. Uma captura não reposiciona o resto do bando.
+  function route(bird, t, size) {
+    const {count, phase, speed, pattern} = wave;
+    const lane = bird.index - (count - 1) / 2;
+    const angle = phase + speed * t;
+    const a = angle + bird.index * 2 * Math.PI / count;
+    if (count === 1) return [.62 * Math.sin(a), -.25 + .38 * Math.sin(2 * a)];
+    // Nas passagens paralelas os pombos mergulham em faixas separadas.
+    if ((pattern === 1 || pattern === 3) && Math.max(width, height) >= 3.7 * size) {
+      const cross = .89 * Math.sin(a + .19 * Math.sin(a * 2));
+      const dive = lane * (count === 2 ? 1.22 : .82) + .13 * Math.sin(2 * angle);
+      const alongHeight = Math.min(width, height) < 3.7 * size ?
+        height > width : pattern === 1;
+      return alongHeight ? [cross, dive] : [dive, cross];
+    }
+    // A formação gira enquanto o bando inteiro sobe e desce.
+    const bend = pattern === 2 ? .23 * Math.sin(2 * a) : .23 * Math.cos(angle);
+    return [.9 * Math.cos(a + bend), .75 * Math.sin(a + bend) + .16 * Math.sin(2 * angle)];
+  }
+
   function fly() {
     const t = wave.flight;
-    const motion = reduceMotion.matches ? .66 : 1;
-    const angle = wave.angle + wave.speed * motion * t;
-    const maxSize = Math.min(clamp(width * .139, 91, 148), height * .39, width * .29);
-    const rx = (width - maxSize * 1.16) * .47;
-    const ry = (height - maxSize) * .43;
+    const size = Math.min(clamp(width * .17, 126, 186), height * .34, width * .34);
+    const rx = (width - size * 1.12) / 2;
+    const ry = (height - size * .94) * .414;
     for (const bird of birds) {
-      const a = angle + bird.phase;
-      const depth = Math.sin(a);
-      const arc = wave.pattern === 1 ? .22 * Math.sin(t * 1.7) : .19 * Math.sin(2 * a);
-      const bank = wave.pattern === 2 ? .32 * Math.sin(angle * 1.3) : 0;
-      const turn = a + arc;
-      bird.x = width / 2 + rx * Math.cos(turn + bank);
-      bird.y = height * .46 + ry * Math.sin(turn - bank);
-      bird.size = maxSize * (reduceMotion.matches ? .92 : .88 + .12 * depth);
-      bird.bank = reduceMotion.matches ? 0 : Math.sign(wave.speed) * depth * .14;
-      bird.element.style.width = maxSize + "px";
-      bird.element.style.transform = `translate3d(${bird.x}px,${bird.y}px,0) translate(-50%,-50%) rotate(${bird.bank}rad) scale(${bird.size/maxSize})`;
+      const [x, y] = route(bird, t, size);
+      const [ahead] = route(bird, t + .04, size);
+      bird.x = width / 2 + rx * x;
+      bird.y = height * .432 + ry * y;
+      const depth = reduceMotion.matches ? 1 : .94 + .08 * y - .08 * wave.level;
+      bird.bank = reduceMotion.matches ? 0 : clamp((ahead - x) * 4, -.24, .24);
+      bird.size = size * depth;
+      if (bird.base !== size) {
+        bird.element.style.width = size + "px";
+        bird.base = size;
+      }
+      bird.element.style.transform = `translate3d(${bird.x}px,${bird.y}px,0) translate(-50%,-50%) rotate(${bird.bank}rad) scale(${depth})`;
     }
   }
 
@@ -307,7 +341,10 @@ function pigeonGame() {
       }
     } else {
       wave.elapsed += dt;
-      wave.flight += dt;
+      // A breve desaceleração ajuda a encadear capturas. O relógio continua em tempo real.
+      const slow = Math.min(dt, wave.slow);
+      wave.slow -= slow;
+      wave.flight += (dt - slow * .65) * (reduceMotion.matches ? .62 : 1);
       fly();
       timer();
       if (wave.elapsed >= wave.duration) miss(width / 2, height * .4, true);
@@ -315,42 +352,49 @@ function pigeonGame() {
     frame = requestAnimationFrame(tick);
   }
 
+  // A geometria pintada do SVG inclui as asas na posição atual. A segunda
+  // zona dá tolerância perto do corpo e das pontas, sobretudo na tela de toque.
   function touches(bird, x, y, touch) {
-    const dx = (x - bird.x) / bird.size;
-    const dy = (y - bird.y) / bird.size;
+    const dx = x - bird.x, dy = y - bird.y;
     const cos = Math.cos(bird.bank), sin = Math.sin(bird.bank);
     const u = Math.abs(dx * cos + dy * sin);
     const v = dy * cos - dx * sin;
-    const margin = (touch ? 12 : 5) / bird.size;
-    const body = Math.hypot(u / (.23 + margin), v / (.405 + margin)) <= 1;
-    const wing = u < .51 + margin && Math.abs(v + u * .57 - .1) <= .14 + margin;
-    return body || wing;
+    const margin = touch ? 14 : 5;
+    const w = bird.size;
+    return Math.hypot(u / (.21 * w + margin), v / (.34 * w + margin)) <= 1 ||
+      (u < .46 * w + margin && Math.abs(v + .04 * w) < .12 * w + margin);
   }
 
   function feedback(label, x, y, hit) {
-    function effect(type, dx, dy, duration) {
+    function effect(type, keyframes, duration, isText = false) {
       const el = document.createElement("span");
       el.className = "effect " + type;
-      if (type !== "feather") el.textContent = label;
-      el.style.left = clamp(x, 78, width - 78) + "px";
-      el.style.top = clamp(y, 38, height - 26) + "px";
+      if (isText) el.textContent = label;
+      el.style.left = (isText ? clamp(x, 96, width - 96) : x) + "px";
+      el.style.top = (isText ? clamp(y, 52, height - 26) : y) + "px";
       field.append(el);
-      const destination = `translate(${dx}px, ${dy}px) rotate(${dx * 3}deg)`;
-      const motion = el.animate([
-        {opacity: 1}, {opacity: 1, offset: .45},
-        {opacity: 0, transform: reduceMotion.matches ? "none" : destination}
-      ], {duration, easing: "ease-out"});
-      motion.onfinish = () => el.remove();
+      const animation = el.animate(keyframes, {duration, easing: "ease-out"});
+      animation.onfinish = () => el.remove();
     }
-    effect(hit ? "points" : "failure", 0, -28, 630);
+    const rise = reduceMotion.matches ? "none" : "translateY(-30px)";
+    effect(hit ? "points" : "failure", [
+      {opacity: 1, transform: reduceMotion.matches ? "none" : "scale(.74)"},
+      {opacity: 1, transform: rise, offset: .58}, {opacity: 0, transform: rise}
+    ], 670, true);
     if (reduceMotion.matches) return;
     if (hit) {
-      for (let i = 0; i < 9; i++) {
-        const a = i * 2 * Math.PI / 9;
-        effect("feather", Math.cos(a)*58, Math.sin(a)*50 + 8, 365 + 17*i);
+      effect("burst", [{transform:"scale(.45)"}, {opacity:0, transform:"scale(2.2)"}], 265);
+      for (let i = 0; i < 10; i++) {
+        const angle = i * Math.PI / 5;
+        const r = i % 2 ? 58 : 82;
+        const move = `translate(${r * Math.cos(angle)}px,${r * Math.sin(angle)}px) rotate(${i * 65}deg)`;
+        effect(i % 2 ? "feather" : "star", [
+          {opacity: 1}, {opacity: 1, offset: .4}, {opacity: 0, transform: move}
+        ], 340 + i * 17);
       }
     } else {
-      field.animate([{transform:"translateX(3px)"},{transform:"translateX(-3px)"},{transform:"none"}], 130);
+      $(".horizon").animate([{transform:"translateX(3px)"},{transform:"translateX(-3px)"},{transform:"none"}], 140);
+      $("#lives").animate([{transform:"scale(1.16)"},{transform:"none"}], 250);
     }
   }
 
@@ -368,7 +412,7 @@ function pigeonGame() {
       clearBirds();
       wave.delay = .66;
     } else {
-      wave.grace = .35;
+      wave.grace = .22;
       // Um erro perto do fim não deve custar duas vidas de uma vez.
       wave.elapsed = Math.min(wave.elapsed, wave.duration - .85);
     }
@@ -377,6 +421,7 @@ function pigeonGame() {
 
   function capture(bird) {
     const bonus = multiplier();
+    wave.caught++;
     game.hits++;
     game.combo++;
     game.longest = Math.max(game.longest, game.combo);
@@ -388,11 +433,19 @@ function pigeonGame() {
     bird.element.remove();
     birds.splice(birds.indexOf(bird), 1);
     const boosted = bonus !== multiplier();
-    const detail = boosted ? "Combo " + multiplier() + "×" : precision();
-    feedback("+" + 100 * bonus + " · " + detail, bird.x, bird.y, true);
-    wave.grace = .17;
+    const detail = boosted ? "  •  " + multiplier() + "×" : "";
+    feedback("+" + 100 * bonus + detail, bird.x, bird.y, true);
+    wave.slow = .22;
+    if (!reduceMotion.matches) {
+      $(boosted ? "#combo" : "#score").animate([
+        {transform: "scale(1.18)", color: "#8affde"}, {transform: "none"}
+      ], 240);
+    }
+    wave.grace = .15;
     if (!birds.length) wave.delay = .36;
-    audio.beep(480, 620 + bonus * 92);
+    const note = [523, 659, 784, 1047, 1319, 1568][(game.combo - 1) % 6];
+    audio.beep(note * .88, note, .16);
+    if (!birds.length) audio.beep(note, note * 1.5, .14, .075);
     if (boosted) audio.beep(730, 1140, .18, .08);
     updateHUD();
   }
@@ -404,8 +457,12 @@ function pigeonGame() {
     e.preventDefault();
     const bounds = field.getBoundingClientRect();
     const x = e.clientX - bounds.left, y = e.clientY - bounds.top;
-    const hit = birds.find(bird => touches(bird, x, y, e.pointerType === "touch"));
-    if (!hit && wave.grace > 0) return;
+    const hit = birds.find(bird => bird.element.contains(e.target)) ||
+      birds.find(bird => touches(bird, x, y, e.pointerType === "touch"));
+    // Suprime só o segundo toque involuntário no mesmo lugar.
+    if (!hit && wave.grace > 0 && Math.hypot(x - wave.lastX, y - wave.lastY) < 18) return;
+    wave.lastX = x;
+    wave.lastY = y;
     game.shots++;
     if (hit) capture(hit);
     else miss(x, y, false);
@@ -483,11 +540,14 @@ function pigeonGame() {
   }
 
   $("#egg").hidden = false;
-  $("#egg").onclick = () => {
+  function openGame() {
     reset();
+    updateBest();
     dialog.showModal();
     show("intro", "#start");
-  };
+  }
+  $("#egg").onclick = openGame;
+  if (location.hash === "#pegue-o-pombo") openGame();
   $("#start").onclick = $("#again").onclick = start;
   $("#close").onclick = $("#quit").onclick = exit;
   $("#pause").onclick = pause;
