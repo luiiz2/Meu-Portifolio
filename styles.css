@@ -10,6 +10,8 @@
   --ground: #030303;
   --surface: #141414;
   --ink: #f8f7f4;
+  --light: 255 202 119;
+  --accent: rgb(var(--light));
   --muted: #b9b9b9;
   --line: #333;
   --bar: clamp(84px, 6.7vw, 108px);
@@ -31,13 +33,14 @@ button, a {
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
   cursor: pointer;
-  transition: background-color .18s, color .18s, border-color .18s;
+  transition: background-color .18s, color .18s, border-color .18s,
+    text-shadow .22s ease-out, box-shadow .22s ease-out;
 }
 button { padding: 0; border: none; background: none }
 button:disabled { cursor: default; opacity: .45 }
 a { color: inherit; text-decoration: none; text-underline-offset: .28em }
 a:hover, button:not(:disabled):hover { color: #fff }
-:focus-visible { outline: 3px solid var(--ink); outline-offset: 5px; border-radius: 5px }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; border-radius: 5px }
 .icon {
   width: 1.24em;
   height: 1.24em;
@@ -110,7 +113,7 @@ h1 {
   line-height: 1.03;
   margin-left: -.05em;
   font-weight: 800;
-  word-spacing: 0;
+  text-shadow: 0 0 .28em rgb(255 255 255 / 15%), 0 0 .62em rgb(255 255 255 / 12%);
 }
 .role { font-weight: 500; font-size: clamp(1.3rem, 2.24vw, 2.2rem); letter-spacing: -.02em; margin-top: 5px }
 .location { font-size: clamp(.93rem, 1.35vw, 1.25rem); margin-top: 8px; gap: 10px; color: #e1e1df }
@@ -129,12 +132,23 @@ h1 {
   line-height: 1.4;
   font-weight: 750;
 }
-.primary { background: var(--ink); color: var(--ground); border-color: transparent }
-.primary:hover { background: #d8d8d8; color: #080808 }
+.primary { background: var(--accent); color: var(--ground); border-color: transparent }
+.primary:hover { background: #ffe0ab; color: #080808 }
+.hero .primary { box-shadow: 0 4px 28px rgb(var(--light) / 17%) }
+.hero .primary:is(:hover, :focus-visible) { box-shadow: 0 5px 34px rgb(var(--light) / 32%) }
 .button .icon, .more .icon, .social .icon { transition: transform .2s ease-out }
 .primary:hover .icon { transform: translateY(2px) }
 .more:hover .icon { transform: translate(2px,-2px) }
 .contact-link { min-height: 44px; font-size: clamp(1rem, 1.35vw, 1.3rem); gap: 4px }
+nav a[href="#contato"] .icon, .contact-link .icon,
+.actions a:first-child, #sobre strong, .email a, #contato .social a:hover {
+  color: var(--accent);
+}
+.actions a:first-child, #sobre strong, .email a { text-shadow: 0 0 18px rgb(var(--light) / 20%) }
+:is(nav a[href="#contato"], .contact-link, .actions a, .email a, #contato .social a):is(:hover, :focus-visible) {
+  color: #ffe0ab;
+  text-shadow: 0 0 14px rgb(var(--light) / 55%);
+}
 .social, .actions { gap: 24px; font-weight: 600 }
 .social a, .actions a, .more, footer a { min-height: 44px }
 .bio .social { font-size: clamp(1.15rem, 1.65vw, 1.55rem); gap: clamp(4px, .9vw, 14px); position: relative; padding-left: 1.6vw }
@@ -145,13 +159,18 @@ h1 {
   position: absolute;
   inset: auto -3% 0 auto;
   width: 59%;
-  mix-blend-mode: screen;
   height: 100%;
   z-index: -1;
-  mask-image: linear-gradient(to right,transparent,black 21%,black 87%,transparent 96%),linear-gradient(to top,transparent,black 8%);
-  mask-composite: intersect;
 }
-.photo { width: 100%; height: 100%; object-fit: contain; object-position: right bottom; filter: grayscale(1) }
+/* A máscara acompanha a mesma escala e posição da foto, inclusive em telas estreitas. */
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right bottom;
+  filter: grayscale(100%);
+  mask: url("img/recorte.svg") right bottom / contain no-repeat;
+}
 
 /* Índice e projetos */
 .section { padding-block: clamp(60px, 6vw, 96px); border-top: 1px solid #646464 }
@@ -186,7 +205,7 @@ h3 { font-size: clamp(1.65rem, 2.4vw, 2.5rem); margin: 10px 0 16px; font-weight:
 .stack dt { font-size: 1.13rem; font-weight: 750; margin-bottom: 2px }
 .stack dd + dt { padding-top: 16px; border-top: 1px solid var(--line); margin-top: 16px }
 .email { margin-top: 16px; position: relative; gap: 6px }
-.email a { font-size: clamp(1rem, 1.75vw, 1.4rem); color: var(--ink); overflow-wrap: anywhere }
+.email a { font-size: clamp(1rem, 1.75vw, 1.4rem); overflow-wrap: anywhere }
 .email .tool { flex: none }
 #feedback { position: absolute; top: 100%; font-size: .88rem; color: var(--muted) }
 #contato .social { font-size: 1.05rem; justify-content: end }
@@ -198,12 +217,17 @@ footer a { margin-left: auto }
 @media (max-width: 1000px) {
   .hero { min-height: 515px; padding-block: 55px }
   .portrait { display: flex; align-items: center; height: 94%; width: 55%; right: -4% }
-  .photo { object-position: center }
-  .buttons { gap: 15px }
+  .photo { object-position: center; mask-position: center }
+  .buttons { gap: 12px }
   .bio .social { padding-left: 12px; gap: 0 }
   .bio .social a { width: 39px }
   .project { gap: 20px 5% }
   .split { gap: 6% }
+}
+@media (min-width: 801px) and (max-width: 1000px) {
+  .buttons .button { padding-inline: 12px; white-space: nowrap }
+  .bio .social a { width: 34px }
+  .bio .social { padding-left: 7px }
 }
 @media (max-width: 800px) {
   :root { --bar: 66px; --gap: max(20px, 6vw) }
@@ -214,7 +238,7 @@ footer a { margin-left: auto }
   .enhanced nav { display: none; position: absolute; top: 100%; left: 0; width: 100%; padding: 8px var(--gap) 18px; background: var(--ground); border-bottom: 1px solid var(--line) }
   #menu[aria-expanded=true] + nav { display: flex }
   .hero { grid-template-columns: 1fr; padding: 0 0 48px; max-width: 520px }
-  .portrait { position: relative; inset: auto; grid-row: 1; width: 100%; height: clamp(240px, 81vw, 395px); margin-bottom: -12px; mask-image: linear-gradient(to top,transparent 0%,black 31%) }
+  .portrait { position: relative; inset: auto; grid-row: 1; width: 100%; height: clamp(240px, 81vw, 395px); margin-bottom: -12px; mask-image: linear-gradient(to top,transparent 0%,black 15%) }
   .hero::before { inset: 0 0 53% }
   h1 { font-size: min(18vw, 6.6rem) }
   .role { font-size: clamp(1.15rem,5.4vw,1.6rem); margin-top: 6px }
