@@ -172,34 +172,34 @@ function gameAudio() {
 function pigeonGame() {
   const dialog = $("#game");
   const field = $(".field");
-  const target = $("#pigeon");
-  const aim = $(".aim");
+  const board = $(".scoreboard");
   const clock = $(".clock");
   const bar = $(".clock div");
   const audio = gameAudio();
-  const keys = new Set();
   const nameKey = "pigeonNameV2";
   const scores = leaderboard("pigeonPointsV2");
   const legacy = leaderboard("pigeonLeaderboard");
   const number = value => value.toLocaleString("pt-BR");
-  const cursor = {x: 0, y: 0};
-  const bird = {};
   let best = Math.max(Number(read("pigeonBestV2", 0)) || 0, scores[0]?.score || 0);
-  let game, state, previousScreen, width, height, frame, lastFrame, cooldown;
+  let game, state, previousScreen, frame, lastFrame;
+  let width, height, wave;
+  const birds = [];
 
   function show(screen, focus) {
     cancelAnimationFrame(frame);
-    keys.clear();
     state = screen;
-    field.hidden = screen !== "play";
+    dialog.dataset.screen = screen;
+    field.hidden = board.hidden = screen !== "play";
     $("#pause").disabled = field.hidden;
     for (const panel of all(".panel")) {
       panel.hidden = panel.id !== screen;
       if (!panel.hidden) panel.scrollTop = 0;
     }
     audio.play(!field.hidden);
-    $(focus).focus({preventScroll: true});
+    if (focus) $(focus).focus({preventScroll: true});
     if (!field.hidden) {
+      width = field.clientWidth;
+      height = field.clientHeight;
       lastFrame = performance.now();
       frame = requestAnimationFrame(tick);
     }
@@ -219,185 +219,202 @@ function pigeonGame() {
     $("#score").textContent = number(game.score);
     $("#combo").textContent = game.combo + " · " + multiplier() + "×";
     $("#best").textContent = number(best);
+    $("#wave").textContent = "Revoada " + game.round;
   }
 
-  function timer(fraction) {
-    const value = clamp(fraction, 0, 1);
-    bar.style.transform = "scaleX(" + value + ")";
-    bar.classList.toggle("urgent", value < .25);
-    clock.setAttribute("aria-valuenow", Math.round(value * 100));
+  function timer() {
+    const left = Math.max(0, wave.duration - wave.elapsed);
+    const fraction = left / wave.duration;
+    bar.style.transform = "scaleX(" + fraction + ")";
+    bar.classList.toggle("urgent", fraction < .25);
+    clock.setAttribute("aria-valuenow", Math.round(fraction * 100));
+    $("#time").textContent = left.toFixed(1).replace(".", ",") + " s";
   }
 
   function reset() {
-    game = {hits: 0, shots: 0, combo: 0, longest: 0, lives: 3, score: 0, previousBest: best};
-    cooldown = 0;
-    aim.hidden = true;
-    all(".effect").forEach(node => node.remove());
-    updateHUD();
-    timer(1);
-  }
-
-  function measure() {
-    width = field.clientWidth;
-    height = field.clientHeight;
-    bird.size = Math.min(clamp(width * .113, 86, 116), height * .52);
-    target.style.width = bird.size + "px";
-    cursor.x = width / 2;
-    cursor.y = height / 2;
-    moveAim(0);
+    game = {round: 0, hits: 0, shots: 0, combo: 0, longest: 0, lives: 3, score: 0, previousBest: best};
+    birds.length = 0;
+    field.replaceChildren();
   }
 
   function start() {
     reset();
-    show("play", ".field");
-    measure();
-    aim.hidden = !field.matches(":focus-visible");
+    show("play");
     spawn();
     audio.beep(340, 680);
   }
 
   function spawn() {
-    const level = 1 - Math.exp(-game.hits / 17);
-    const angle = (.13 + Math.random() * .2) * Math.PI;
-    const direction = () => Math.random() < .5 ? -1 : 1;
-    const randomPoint = length => length * (.22 + Math.random() * .56);
-    Object.assign(bird, {
-      x: randomPoint(width), y: randomPoint(height),
-      vx: Math.cos(angle) * direction(), vy: Math.sin(angle) * direction(),
-      speed: (150 + 330 * level) * clamp(width / 800, .67, 1),
-      turn: direction() * (.45 + level * .55), elapsed: 0,
-      duration: 5.6 - level * 3.65
-    });
-    target.hidden = false;
-    moveBird(0);
-    timer(1);
+    game.round++;
+    const level = 1 - Math.exp(-game.hits / 18);
+    const count = game.round === 1 ? 1 : game.round <= 3 ? 2 : 3;
+    wave = {
+      flight: 0,
+      duration: 5.2 - 3.1 * level + (count - 1) * 1.05,
+      elapsed: 0,
+      delay: 0,
+      grace: 0,
+      angle: Math.random() * Math.PI * 2,
+      speed: (.64 + level * .89) * (Math.random() < .5 ? 1 : -1),
+      pattern: game.round % 3
+    };
+    for (let i = 0; i < count; i++) {
+      const element = document.createElement("div");
+      element.className = "pigeon";
+      element.append(document.createElement("span"));
+      element.style.setProperty("--offset", -i * .14 + "s");
+      field.append(element);
+      birds.push({element, phase: i * 2 * Math.PI / count});
+    }
+    updateHUD();
+    fly();
+    timer();
   }
 
-  // A curvatura altera a direção sem saltos nem sorteios por quadro.
-  function moveBird(dt) {
-    const {vx, vy, elapsed, size} = bird;
-    const turn = reduceMotion.matches ? 0 : Math.sin(elapsed * 3) * bird.turn * dt;
-    bird.vx = vx * Math.cos(turn) - vy * Math.sin(turn);
-    bird.vy = vy * Math.cos(turn) + vx * Math.sin(turn);
-    const step = bird.speed * dt * Math.min(1, .28 + elapsed * 2.6);
-    const pad = size * .54;
-    const vertical = size * .44;
-    bird.x += bird.vx * step;
-    bird.y += bird.vy * step;
-    if (bird.x < pad || bird.x > width - pad) bird.vx *= -1;
-    if (bird.y < vertical || bird.y > height - vertical) bird.vy *= -1;
-    bird.x = clamp(bird.x, pad, width - pad);
-    bird.y = clamp(bird.y, vertical, height - vertical);
-    bird.bank = reduceMotion.matches ? 0 : bird.vx * .105;
-    target.style.transform = `translate3d(${bird.x}px, ${bird.y}px, 0) translate(-50%, -50%) rotate(${bird.bank}rad)`;
-  }
-
-  function moveAim(dt) {
-    const down = (a,b) => Number(keys.has(a) || keys.has(b));
-    const dx = down("ArrowRight","KeyD") - down("ArrowLeft","KeyA");
-    const dy = down("ArrowDown","KeyS") - down("ArrowUp","KeyW");
-    const step = dt * Math.max(440, width * .8) / (Math.hypot(dx, dy) || 1);
-    cursor.x = clamp(cursor.x + dx * step, 0, width);
-    cursor.y = clamp(cursor.y + dy * step, 0, height);
-    aim.style.transform = `translate(${cursor.x}px, ${cursor.y}px)`;
+  // A posição é função do tempo da revoada. Capturar um alvo não desloca os demais.
+  function fly() {
+    const t = wave.flight;
+    const motion = reduceMotion.matches ? .66 : 1;
+    const angle = wave.angle + wave.speed * motion * t;
+    const maxSize = Math.min(clamp(width * .139, 91, 148), height * .39, width * .29);
+    const rx = (width - maxSize * 1.16) * .47;
+    const ry = (height - maxSize) * .43;
+    for (const bird of birds) {
+      const a = angle + bird.phase;
+      const depth = Math.sin(a);
+      const arc = wave.pattern === 1 ? .22 * Math.sin(t * 1.7) : .19 * Math.sin(2 * a);
+      const bank = wave.pattern === 2 ? .32 * Math.sin(angle * 1.3) : 0;
+      const turn = a + arc;
+      bird.x = width / 2 + rx * Math.cos(turn + bank);
+      bird.y = height * .46 + ry * Math.sin(turn - bank);
+      bird.size = maxSize * (reduceMotion.matches ? .92 : .88 + .12 * depth);
+      bird.bank = reduceMotion.matches ? 0 : Math.sign(wave.speed) * depth * .14;
+      bird.element.style.width = maxSize + "px";
+      bird.element.style.transform = `translate3d(${bird.x}px,${bird.y}px,0) translate(-50%,-50%) rotate(${bird.bank}rad) scale(${bird.size/maxSize})`;
+    }
   }
 
   function tick(now) {
     if (state !== "play") return;
-    const seconds = Math.max(0, (now - lastFrame) / 1000);
-    // O relógio mede tempo real. Limite apenas o deslocamento após quadros lentos.
-    const dt = Math.min(seconds, .06);
+    const dt = Math.max(0, (now - lastFrame) / 1000);
     lastFrame = now;
-    if (!aim.hidden) moveAim(dt);
-    if (cooldown > 0) {
-      cooldown -= seconds;
-      if (cooldown <= 0) {
+    wave.grace -= dt;
+    if (wave.delay > 0) {
+      wave.delay -= dt;
+      if (wave.delay <= 0) {
         if (!game.lives) return finish();
         spawn();
       }
     } else {
-      bird.elapsed += seconds;
-      moveBird(dt);
-      timer(1 - bird.elapsed / bird.duration);
-      if (bird.elapsed >= bird.duration) resolve(false, true);
+      wave.elapsed += dt;
+      wave.flight += dt;
+      fly();
+      timer();
+      if (wave.elapsed >= wave.duration) miss(width / 2, height * .4, true);
     }
     frame = requestAnimationFrame(tick);
   }
 
-  // Testa o corpo e as duas asas no sistema de coordenadas do sprite.
-  function shoot(x, y, touch = false) {
-    if (state !== "play" || cooldown > 0) return;
+  function touches(bird, x, y, touch) {
     const dx = (x - bird.x) / bird.size;
     const dy = (y - bird.y) / bird.size;
     const cos = Math.cos(bird.bank), sin = Math.sin(bird.bank);
     const u = Math.abs(dx * cos + dy * sin);
     const v = dy * cos - dx * sin;
     const margin = (touch ? 12 : 5) / bird.size;
-    const body = Math.hypot(u / (.23 + margin), v / (.4 + margin)) <= 1;
-    const wing = u < .50 + margin && Math.abs(v + u * .57 - .10) <= .116 + margin;
-    game.shots++;
-    resolve(body || wing, false);
+    const body = Math.hypot(u / (.23 + margin), v / (.405 + margin)) <= 1;
+    const wing = u < .51 + margin && Math.abs(v + u * .57 - .1) <= .14 + margin;
+    return body || wing;
   }
 
-  function feedback(label, hit) {
-    const x = clamp(bird.x, 76, width - 76);
-    const y = clamp(bird.y, 46, height - 28);
-    function effect(spark, dx, dy, duration) {
+  function feedback(label, x, y, hit) {
+    function effect(type, dx, dy, duration) {
       const el = document.createElement("span");
-      el.className = spark ? "effect spark" : "effect";
-      if (!spark) el.textContent = label;
-      el.style.left = x + "px";
-      el.style.top = y + "px";
-      if (!hit) el.style.color = "#ffbba4";
+      el.className = "effect " + type;
+      if (type !== "feather") el.textContent = label;
+      el.style.left = clamp(x, 78, width - 78) + "px";
+      el.style.top = clamp(y, 38, height - 26) + "px";
       field.append(el);
+      const destination = `translate(${dx}px, ${dy}px) rotate(${dx * 3}deg)`;
       const motion = el.animate([
-        {opacity: 1}, {opacity: 1, offset: .54},
-        {opacity: 0, transform: reduceMotion.matches ? "none" : `translate(${dx}px,${dy}px)`}
+        {opacity: 1}, {opacity: 1, offset: .45},
+        {opacity: 0, transform: reduceMotion.matches ? "none" : destination}
       ], {duration, easing: "ease-out"});
       motion.onfinish = () => el.remove();
     }
-    effect(false, 0, -26, 580);
+    effect(hit ? "points" : "failure", 0, -28, 630);
     if (reduceMotion.matches) return;
     if (hit) {
-      for (let i = 0; i < 10; i++) {
-        const angle = i * Math.PI / 5;
-        effect(true, Math.cos(angle)*53, Math.sin(angle)*53, 305);
+      for (let i = 0; i < 9; i++) {
+        const a = i * 2 * Math.PI / 9;
+        effect("feather", Math.cos(a)*58, Math.sin(a)*50 + 8, 365 + 17*i);
       }
     } else {
-      field.animate([{transform:"translateX(3px)"},{transform:"translateX(-3px)"},{transform:"none"}], 115);
+      field.animate([{transform:"translateX(3px)"},{transform:"translateX(-3px)"},{transform:"none"}], 130);
     }
   }
 
-  function resolve(hit, expired) {
-    target.hidden = true;
-    cooldown = hit ? .28 : .62;
-    if (hit) {
-      const bonus = multiplier();
-      game.hits++;
-      game.combo++;
-      game.longest = Math.max(game.longest, game.combo);
-      game.score += 100 * bonus;
-      if (game.score > best) {
-        best = game.score;
-        write("pigeonBestV2", best);
-      }
-      feedback("+" + 100 * bonus + " · " + precision(), true);
-      audio.beep(480, 620 + bonus * 92);
-      if (game.combo % 3 === 0) audio.beep(730, 1100, .16, .08);
+  function clearBirds() {
+    for (const bird of birds) bird.element.remove();
+    birds.length = 0;
+  }
+
+  function miss(x, y, expired) {
+    game.lives--;
+    game.combo = 0;
+    feedback(expired ? "Tempo esgotado" : "−1 vida", x, y, false);
+    audio.beep(260, 80, .24);
+    if (expired || !game.lives) {
+      clearBirds();
+      wave.delay = .66;
     } else {
-      game.lives--;
-      game.combo = 0;
-      feedback(expired ? "Tempo esgotado" : "−1 vida", false);
-      audio.beep(260, 80, .24);
+      wave.grace = .35;
+      // Um erro perto do fim não deve custar duas vidas de uma vez.
+      wave.elapsed = Math.min(wave.elapsed, wave.duration - .85);
     }
     updateHUD();
   }
 
+  function capture(bird) {
+    const bonus = multiplier();
+    game.hits++;
+    game.combo++;
+    game.longest = Math.max(game.longest, game.combo);
+    game.score += 100 * bonus;
+    if (game.score > best) {
+      best = game.score;
+      write("pigeonBestV2", best);
+    }
+    bird.element.remove();
+    birds.splice(birds.indexOf(bird), 1);
+    const boosted = bonus !== multiplier();
+    const detail = boosted ? "Combo " + multiplier() + "×" : precision();
+    feedback("+" + 100 * bonus + " · " + detail, bird.x, bird.y, true);
+    wave.grace = .17;
+    if (!birds.length) wave.delay = .36;
+    audio.beep(480, 620 + bonus * 92);
+    if (boosted) audio.beep(730, 1140, .18, .08);
+    updateHUD();
+  }
+
+  // Somente um toque ou o botão principal do mouse pode disparar uma tentativa.
+  field.addEventListener("pointerdown", e => {
+    if (state !== "play" || wave.delay > 0 || !e.isPrimary || e.button !== 0) return;
+    if (e.pointerType !== "mouse" && e.pointerType !== "touch") return;
+    e.preventDefault();
+    const bounds = field.getBoundingClientRect();
+    const x = e.clientX - bounds.left, y = e.clientY - bounds.top;
+    const hit = birds.find(bird => touches(bird, x, y, e.pointerType === "touch"));
+    if (!hit && wave.grace > 0) return;
+    game.shots++;
+    if (hit) capture(hit);
+    else miss(x, y, false);
+  });
 
   function finish() {
     show("over", "#again");
     audio.beep(240, 110, .35);
-    timer(0);
+    $("#rounds").textContent = "Revoada " + game.round;
     $("#result").textContent = game.score > game.previousBest ? "Novo recorde!" : "Fim de jogo";
     $("#total").textContent = number(game.score) + " pontos";
     $("#caught").textContent = game.hits;
@@ -454,7 +471,7 @@ function pigeonGame() {
 
   function exit() {
     cancelAnimationFrame(frame);
-    keys.clear();
+    clearBirds();
     audio.play(false);
     $("#track").currentTime = 0;
     state = "closed";
@@ -475,11 +492,8 @@ function pigeonGame() {
   $("#close").onclick = $("#quit").onclick = exit;
   $("#pause").onclick = pause;
   $("#resume").onclick = () => {
-    show("play", ".field");
-    if (field.clientWidth !== width || field.clientHeight !== height) {
-      measure();
-      moveBird(0);
-    }
+    show("play");
+    fly();
   };
   $("#points").onclick = () => listScores(false);
   $("#history").onclick = () => listScores(true);
@@ -496,31 +510,17 @@ function pigeonGame() {
     else exit();
   });
 
-  field.addEventListener("pointermove", () => { aim.hidden = true; });
-  field.addEventListener("pointerdown", e => {
-    if (!e.isPrimary || e.button !== 0) return;
-    aim.hidden = true;
-    const rect = field.getBoundingClientRect();
-    shoot(e.clientX - rect.left, e.clientY - rect.top, e.pointerType === "touch");
-  });
-  field.addEventListener("keydown", e => {
-    if (e.ctrlKey || e.altKey || e.metaKey) return;
-    if (["ArrowLeft","ArrowUp","ArrowDown","ArrowRight","KeyA","KeyW","KeyS","KeyD"].includes(e.code)) {
-      e.preventDefault();
-      aim.hidden = false;
-      keys.add(e.code);
-    } else if (e.code === "Space" || e.code === "Enter") {
-      e.preventDefault();
-      aim.hidden = false;
-      if (!e.repeat) shoot(cursor.x, cursor.y);
-    }
-  });
-  field.addEventListener("keyup", e => keys.delete(e.code));
-  field.addEventListener("blur", () => keys.clear());
   addEventListener("blur", pause);
   document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
   new ResizeObserver(() => {
-    if (state === "play" && (width !== field.clientWidth || height !== field.clientHeight)) pause();
+    if (state !== "play") return;
+    if (Math.abs(width - field.clientWidth) > 40 || Math.abs(height - field.clientHeight) > 80) {
+      pause();
+      return;
+    }
+    width = field.clientWidth;
+    height = field.clientHeight;
+    fly();
   }).observe(field);
 }
 

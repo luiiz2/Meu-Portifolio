@@ -6,7 +6,7 @@
   <title>Luiz Artur · Desenvolvedor de Software</title>
   <meta name="description" content="Aplicações web, desktop e automações de Luiz Artur, desenvolvedor de software em Campina Grande, PB. Conheça os projetos, tecnologias e formas de contato.">
   <meta name="author" content="Luiz Artur">
-  <meta name="theme-color" content="#090e17">
+  <meta name="theme-color" content="#040404">
   <link rel="canonical" href="https://luiz-artur.vercel.app/">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:type" content="website">
@@ -20,22 +20,22 @@
   <meta name="twitter:description" content="Aplicações web, desktop e automações de Luiz Artur, desenvolvedor de software em Campina Grande, PB. Conheça os projetos, tecnologias e formas de contato.">
   <meta name="twitter:image" content="https://luiz-artur.vercel.app/img/foto.jpg">
   <meta name="twitter:image:alt" content="Retrato de Luiz Artur">
-  <link rel="icon" href="img/orbita.svg" type="image/svg+xml">
+  <link rel="icon" href="img/la.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=2">
-  <script src="script.js?v=2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script src="script.js?v=3" defer></script>
 </head>
 <body>
   <a href="#principal" class="skip">Ir para o conteúdo</a>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="#inicio"><img width="40" height="40" src="img/orbita.svg" alt="">Luiz Artur</a>
+      <a class="brand" href="#inicio" aria-label="Luiz Artur, início"><img src="img/la.svg" width="75" height="42" alt=""></a>
       <button id="menu" class="tool" aria-expanded="false" aria-controls="nav" aria-label="Menu" hidden><svg class="icon" aria-hidden="true"><use href="img/icons.svg#menu"></use></svg></button>
       <nav id="nav" aria-label="Principal">
         <a href="#inicio" aria-current="location">Início</a>
         <a href="#projetos">Projetos</a>
         <a href="#sobre">Sobre</a>
-        <a href="#contato">Contato</a>
+        <a href="#contato">Contato <svg class="icon" aria-hidden="true"><use href="img/icons.svg#arrow-up-right"></use></svg></a>
       </nav>
     </div>
   </header>
@@ -43,41 +43,32 @@
     <section id="inicio" aria-labelledby="nome">
       <div class="wrap hero">
         <div class="intro">
-          <h1 id="nome">Luiz Artur<span>.</span></h1>
+          <h1 id="nome">Luiz Artur</h1>
           <p class="role">Desenvolvedor de Software</p>
           <p class="location"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#map-pin"></use></svg> Campina Grande, PB</p>
         </div>
-        <div class="portrait">
-          <svg aria-hidden="true" class="orbits" viewBox="0 0 600 540" fill="none">
-            <g stroke="#8bbaff">
-              <ellipse cx="300" cy="270" rx="310" ry="162" transform="rotate(-32 300 270)" opacity=".36"/>
-              <circle cx="300" cy="270" r="251" stroke-dasharray="2 8" opacity=".32"/>
-              <path d="M41 269h16m486 0h16M300 11v16m0 486v16" opacity=".6"/>
-            </g>
-            <circle cx="40" cy="340" r="4" fill="#9ac4ff"/>
-            <circle cx="562" cy="192" r="3" fill="#c2daff"/>
-          </svg>
-          <img class="photo" src="img/foto.jpg" alt="Luiz Artur" width="575" height="576" fetchpriority="high">
-          <img class="planet" src="img/saturno.webp" width="720" height="500" alt="">
-        </div>
+        <picture class="portrait">
+          <source srcset="img/retrato.webp" type="image/webp">
+          <img class="photo" src="img/foto.jpg" alt="Retrato de Luiz Artur" width="1254" height="1254" fetchpriority="high">
+        </picture>
         <div class="bio">
           <p>Estudo Ciência da Computação na UEPB e Inteligência Artificial na Gran. Desenvolvo aplicações web, desktop e automações em TypeScript, React, Node.js e Python.</p>
           <div class="buttons">
             <a class="button primary" href="#projetos">Ver projetos <svg class="icon" aria-hidden="true"><use href="img/icons.svg#arrow-down"></use></svg></a>
-            <a class="button" href="#contato"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#mail"></use></svg> Contato</a>
+            <a class="contact-link" href="#contato">Contato <svg class="icon" aria-hidden="true"><use href="img/icons.svg#arrow-up-right"></use></svg></a>
+            <div class="social">
+              <a href="https://github.com/luiiz2" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#github"></use></svg></a>
+              <a href="https://www.linkedin.com/in/luizartur20/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#linkedin"></use></svg></a>
+              <a href="mailto:luizarturpombo13@gmail.com" aria-label="Enviar e-mail" title="Enviar e-mail"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#mail"></use></svg></a>
+            </div>
           </div>
-          <div class="social">
-          <a href="https://github.com/luiiz2" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#github"></use></svg> GitHub</a>
-          <a href="https://www.linkedin.com/in/luizartur20/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#linkedin"></use></svg> LinkedIn</a>
-          <a href="mailto:luizarturpombo13@gmail.com"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#mail"></use></svg> E-mail</a>
-        </div>
         </div>
       </div>
     </section>
 
     <section id="projetos" class="wrap section" aria-labelledby="projetos-titulo">
       <div class="section-head">
-        <h2 id="projetos-titulo">Projetos em destaque</h2>
+        <h2 id="projetos-titulo">Projetos</h2>
         <div class="filters" role="group" aria-label="Filtrar projetos por categoria" hidden>
           <button data-filter="all" aria-pressed="true">Todos</button>
           <button data-filter="web" aria-pressed="false">Web &amp; PWA</button>
@@ -89,7 +80,7 @@
       <div class="projects">
         <article class="project" data-category="web" aria-labelledby="lab-suporte">
           <div class="overview">
-            <div class="category"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#monitor-smartphone"></use></svg> Web &amp; PWA</div>
+            <div class="category">Web &amp; PWA</div>
             <h3 id="lab-suporte">Lab de Suporte</h3>
             <p>Guia para diagnóstico de suporte N1 e N2 pelo celular, mesmo sem internet. Cobre Windows 11, Linux, macOS, redes, Active Directory e Microsoft 365.</p>
           </div>
@@ -109,7 +100,7 @@
 
         <article class="project" data-category="desktop" aria-labelledby="orbia">
           <div class="overview">
-            <div class="category"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#orbit"></use></svg> Desktop</div>
+            <div class="category">Desktop</div>
             <h3 id="orbia">Orbia</h3>
             <p>Aplicativo offline para organizar videoaulas e PDFs em pastas locais. Retoma o vídeo do ponto em que você parou, sem telemetria.</p>
           </div>
@@ -128,7 +119,7 @@
 
         <article class="project" data-category="web" aria-labelledby="paula-personalizados-3d">
           <div class="overview">
-            <div class="category"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#box"></use></svg> Web &amp; PWA</div>
+            <div class="category">Web &amp; PWA</div>
             <h3 id="paula-personalizados-3d">Paula Personalizados 3D</h3>
             <p>Site de um estúdio que cria esculturas, luminárias e miniaturas 3D personalizadas a partir de fotos.</p>
           </div>
@@ -148,7 +139,7 @@
 
         <article class="project" data-category="auto" aria-labelledby="simulacao-hermes-agent">
           <div class="overview">
-            <div class="category"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#workflow"></use></svg> Automação</div>
+            <div class="category">Automação</div>
             <h3 id="simulacao-hermes-agent">Agent Gateway</h3>
             <p>Gateway em Node.js que conecta Telegram e Instagram a um servidor persistente do OpenCode para operar comandos e agentes no PC a distância.</p>
           </div>
@@ -213,23 +204,25 @@
       <button class="tool" id="pause" aria-label="Pausar" title="Pausar (Esc)" disabled><svg class="icon" aria-hidden="true"><use href="img/icons.svg#pause"></use></svg></button>
       <button class="tool" id="close" aria-label="Sair do jogo" title="Sair do jogo"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#x"></use></svg></button>
     </div>
-    <div class="hud">
-      <div>Vidas<strong id="lives" role="img" aria-label="3 de 3"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#heart"></use></svg><svg class="icon" aria-hidden="true"><use href="img/icons.svg#heart"></use></svg><svg class="icon" aria-hidden="true"><use href="img/icons.svg#heart"></use></svg></strong></div>
-      <div>Pontos<strong id="score">0</strong></div>
-      <div>Combo<strong id="combo">0</strong></div>
-      <div>Recorde<strong id="best">0</strong></div>
-    </div>
-    <div class="clock" role="progressbar" aria-label="Tempo restante" aria-valuenow="100"><div></div></div>
     <div class="arena">
-      <div class="field" tabindex="0" aria-label="Arena. Mova a mira com as setas ou WASD e capture com espaço." hidden>
-        <div id="pigeon" aria-hidden="true"><span></span></div>
-        <span class="aim" hidden></span>
+      <div class="scoreboard" hidden>
+        <div class="hud">
+          <div>Vidas<strong id="lives" role="img" aria-label="3 de 3"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#heart"></use></svg><svg class="icon" aria-hidden="true"><use href="img/icons.svg#heart"></use></svg><svg class="icon" aria-hidden="true"><use href="img/icons.svg#heart"></use></svg></strong></div>
+          <div>Pontos<strong id="score">0</strong></div>
+          <div>Combo<strong id="combo">0</strong></div>
+          <div>Recorde<strong id="best">0</strong></div>
+        </div>
+        <div class="wave">
+          <span id="wave"></span>
+          <div class="clock" role="progressbar" aria-label="Tempo da revoada" aria-valuenow="100"><div></div></div>
+          <span id="time"></span>
+        </div>
       </div>
+      <div class="field" hidden></div>
       <div class="panel" id="intro">
-        <img class="mascot" src="img/pombo.png" width="128" height="98" alt="">
-        <h3>Capture o pombo</h3>
-        <p>Clique ou toque no pombo antes que o tempo acabe. Um erro ou uma fuga custa uma vida e zera o combo.</p>
-        <p>Você começa com 100 pontos por captura. A cada três acertos seguidos, o multiplicador aumenta até 5×.</p>
+        <div class="pigeon mascot" aria-hidden="true"><span></span></div>
+        <h3>Pegue o <span>Pombo</span></h3>
+        <p>Clique ou toque nos pombos antes que o tempo acabe. Um erro ou uma revoada incompleta custa uma vida.</p>
         <button class="button primary" id="start" autofocus><svg class="icon" aria-hidden="true"><use href="img/icons.svg#play"></use></svg> Iniciar partida</button>
         <button class="plain ranking-open">Ver ranking</button>
       </div>
@@ -242,6 +235,7 @@
       <div class="panel" id="over" hidden>
         <h3 id="result">Fim de jogo</h3>
         <p id="total"></p>
+        <p id="rounds"></p>
         <dl class="stats">
           <div><dt>Capturas</dt><dd id="caught"></dd></div>
           <div><dt>Precisão</dt><dd id="accuracy"></dd></div>
@@ -267,10 +261,6 @@
         <ol id="scores"></ol>
         <button class="button" id="back">Voltar</button>
       </div>
-    </div>
-    <div class="instructions">
-      <span>Setas ou WASD para mirar · Espaço para capturar · Esc para pausar ou sair</span>
-      <span>Toque no pombo para capturar. Use o botão de pausa para parar.</span>
     </div>
     <audio id="track" src="pegue-o-pombo.mp3" preload="none" loop></audio>
   </dialog>

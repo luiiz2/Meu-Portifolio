@@ -7,25 +7,24 @@
 
 :root {
   color-scheme: dark;
-  --ground: #090e17;
-  --surface: #101927;
-  --ink: #f3f6fd;
-  --muted: #b1bdd0;
-  --blue: #8cbaff;
-  --line: #253144;
-  --bar: 82px;
-  --gap: clamp(22px, 7vw, 110px);
+  --ground: #030303;
+  --surface: #141414;
+  --ink: #f8f7f4;
+  --muted: #b9b9b9;
+  --line: #333;
+  --bar: clamp(84px, 6.7vw, 108px);
+  --gap: 5vw;
   font: 500 100%/1.65 Manrope, system-ui, sans-serif;
   scroll-behavior: smooth;
   scroll-padding-top: var(--bar);
-  scrollbar-color: #485c78 var(--ground);
-  caret-color: var(--blue);
+  scrollbar-color: #626262 var(--ground);
+  caret-color: var(--ink);
 }
 * { box-sizing: border-box }
 body, h1, h2, h3, p, dl, dd, ul, ol { margin: 0 }
 body { background: var(--ground); color: var(--ink) }
 body:has(dialog[open]) { overflow: hidden }
-::selection { background: #a4c9ff; color: var(--ground) }
+::selection { background: var(--ink); color: var(--ground) }
 [hidden] { display: none !important }
 button, input { font: inherit; color: inherit }
 button, a {
@@ -37,8 +36,8 @@ button, a {
 button { padding: 0; border: none; background: none }
 button:disabled { cursor: default; opacity: .45 }
 a { color: inherit; text-decoration: none; text-underline-offset: .28em }
-a:hover, button:not(:disabled):hover { color: var(--blue) }
-:focus-visible { outline: 3px solid var(--blue); outline-offset: 5px; border-radius: 5px }
+a:hover, button:not(:disabled):hover { color: #fff }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 5px; border-radius: 5px }
 .icon {
   width: 1.24em;
   height: 1.24em;
@@ -58,183 +57,136 @@ a:hover, button:not(:disabled):hover { color: var(--blue) }
   white-space: nowrap;
 }
 .skip:focus { position: fixed; z-index: 20; background: var(--surface); padding: 14px }
-.wrap { width: min(1140px, 100% - 2 * var(--gap)); margin-inline: auto }
-header {
-  background: #090e17fa;
-  border-bottom: 1px solid #1c2636;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
+.wrap { width: min(1400px, 100% - 2 * var(--gap)); margin-inline: auto }
+header { background: var(--ground); position: sticky; top: 0; z-index: 10 }
 .bar, nav, .buttons, .social, .actions, .section-head, .filters, .email, footer, .game-bar {
   display: flex;
   align-items: center;
 }
 #menu { display: none }
 .bar { height: var(--bar); justify-content: space-between }
-.brand, .button, .location, .social a, .category, .actions a, .more, footer a, .tool {
+.brand, .button, nav a, .contact-link, .location, .social a, .actions a, .more, footer a, .tool {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
-.brand { font-size: 1.28rem; font-weight: 800; letter-spacing: -.035em }
-nav { gap: clamp(26px, 3.1vw, 50px); font-size: .96rem; font-weight: 650; color: var(--muted) }
-nav a { position: relative; padding-block: 10px }
-nav [aria-current] { color: var(--ink) }
-nav [aria-current]::after {
-  content: "";
-  width: 20px;
-  height: 2px;
-  background: var(--blue);
-  position: absolute;
-  bottom: 1px;
-  left: calc(50% - 10px);
+.brand img { width: clamp(62px, 6vw, 94px); height: auto }
+nav { gap: clamp(26px, 3vw, 50px); font-size: clamp(1rem, 1.36vw, 1.25rem); color: #d3d3d3 }
+nav a { min-height: 44px; gap: 5px }
+nav [aria-current] { color: white; font-weight: 700 }
+nav a:hover, .contact-link:hover, .actions a:hover, .more:hover, .email a:hover, footer a:hover, #contato .social a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
 }
-.tool { height: 44px; width: 44px; justify-content: center; border-radius: 9px; color: var(--muted) }
-.tool:not(:disabled):hover { background: #8cbaff14 }
+.tool { height: 44px; width: 44px; justify-content: center; border-radius: 6px; color: var(--muted) }
+.tool:not(:disabled):hover { background: #ffffff12 }
 
 /* Apresentação */
-#inicio {
+.hero {
   position: relative;
   isolation: isolate;
-  background: radial-gradient(ellipse 46% 68% at 73% 46%, #152a49, transparent 89%),
-              linear-gradient(180deg, #0b1220 0%, var(--ground) 93%);
+  background: var(--ground);
+  min-height: clamp(570px, 49.5vw, 770px);
+  display: grid;
+  align-content: center;
+  grid-template-columns: 53% 47%;
+  padding-block: 76px;
 }
-#inicio::before, .arena::before {
+.hero::before {
   content: "";
-  background: url("img/estrelas.svg") center;
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  opacity: .77;
+  inset: 0 0 28% 47%;
+  background: url("img/estrelas.svg") 68% 34% / 1080px;
+  filter: grayscale(1);
+  opacity: .44;
+  z-index: -2;
   pointer-events: none;
 }
-#inicio::before { mask-image: linear-gradient(100deg, #0005 28%, #000 75%) }
-.hero {
-  min-height: clamp(610px, 79svh, 840px);
-  padding-block: clamp(70px, 8vw, 112px);
-  display: grid;
-  grid-template-columns: 52fr 48fr;
-  grid-template-rows: auto auto;
-  align-content: center;
+.intro, .bio { grid-column: 1 }
+h1, h2, h3 { line-height: 1.1; text-wrap: balance; letter-spacing: -.035em }
+h1 {
+  font-size: min(10.45vw, 10.15rem);
+  letter-spacing: -.065em;
+  line-height: 1.03;
+  margin-left: -.05em;
+  font-weight: 800;
+  word-spacing: 0;
 }
-h1, h2, h3 { line-height: 1.13; text-wrap: balance; letter-spacing: -.035em }
-h1 { font-size: clamp(4.2rem, 7.1vw, 6rem); line-height: 1.04; font-weight: 800; letter-spacing: -.04em }
-h1 span, .role, .more, .category { color: var(--blue) }
-.role { font-weight: 650; font-size: clamp(1.26rem, 2vw, 1.68rem); letter-spacing: -.025em; margin-top: 12px }
-.location { color: var(--muted); font-size: .965rem; gap: 7px; margin-top: 6px }
-.location .icon { width: 17px }
-.bio { max-width: 550px; padding-right: 14px; margin-top: 24px }
-.bio > p, .split p { color: #c0cadd; font-size: 1.1rem; line-height: 1.75; text-wrap: pretty }
-.bio > p { text-wrap: balance }
-.buttons { flex-wrap: wrap; gap: 14px; margin-top: 33px }
+.role { font-weight: 500; font-size: clamp(1.3rem, 2.24vw, 2.2rem); letter-spacing: -.02em; margin-top: 5px }
+.location { font-size: clamp(.93rem, 1.35vw, 1.25rem); margin-top: 8px; gap: 10px; color: #e1e1df }
+.location .icon { width: 1.1em }
+.bio { margin-top: clamp(22px, 2.1vw, 34px) }
+.bio > p, .split p { color: var(--muted); font-size: clamp(1rem, 1.43vw, 1.375rem); line-height: 1.54; text-wrap: pretty }
+.bio > p { width: 92%; max-width: 51ch }
+.buttons { gap: clamp(18px, 2.4vw, 38px); margin-top: clamp(26px, 3vw, 48px) }
 .button {
   justify-content: center;
-  border: 1px solid #41516b;
-  background: #10192799;
-  border-radius: 9px;
-  min-height: 52px;
-  padding: 10px 25px;
-  font-size: .98rem;
+  border: 1px solid #777;
+  border-radius: 7px;
+  min-height: 48px;
+  padding: 10px clamp(17px, 1.6vw, 25px);
+  font-size: clamp(1rem, 1.36vw, 1.25rem);
+  line-height: 1.4;
   font-weight: 750;
 }
-.button:hover { background: #162336; border-color: var(--blue) }
-.primary { background: var(--blue); color: #071426; border-color: transparent; gap: 16px }
-.primary:hover, button.primary:not(:disabled):hover { background: #aecfff; color: #071426; border-color: transparent }
-.button .icon, .more .icon { transition: transform .25s ease-out }
+.primary { background: var(--ink); color: var(--ground); border-color: transparent }
+.primary:hover { background: #d8d8d8; color: #080808 }
+.button .icon, .more .icon, .social .icon { transition: transform .2s ease-out }
 .primary:hover .icon { transform: translateY(2px) }
 .more:hover .icon { transform: translate(2px,-2px) }
-.social { flex-wrap: wrap; gap: 6px 26px; color: var(--muted); font-size: .945rem; font-weight: 650 }
-.social a, .actions a, .more, footer a { min-height: 44px; gap: 8px }
-.bio .social { margin-top: 22px }
+.contact-link { min-height: 44px; font-size: clamp(1rem, 1.35vw, 1.3rem); gap: 4px }
+.social, .actions { gap: 24px; font-weight: 600 }
+.social a, .actions a, .more, footer a { min-height: 44px }
+.bio .social { font-size: clamp(1.15rem, 1.65vw, 1.55rem); gap: clamp(4px, .9vw, 14px); position: relative; padding-left: 1.6vw }
+.bio .social::before { content: ""; position: absolute; left: 0; height: 72%; width: 1px; background: #888 }
+.bio .social a { width: 44px; justify-content: center }
+.bio .social a:hover .icon { transform: translateY(-3px) }
 .portrait {
-  width: min(66%, 346px);
-  aspect-ratio: 4 / 5;
-  grid-column: 2;
-  grid-row: 1 / 3;
-  place-self: center;
-  position: relative;
-  margin-left: 7%;
-}
-.photo {
-  display: block;
-  object-fit: cover;
-  object-position: 48% center;
-  border-radius: 24px;
-  width: 100%;
+  position: absolute;
+  inset: auto -3% 0 auto;
+  width: 59%;
+  mix-blend-mode: screen;
   height: 100%;
-  filter: saturate(.72) contrast(1.05);
-  border: 1px solid #889ab27a;
+  z-index: -1;
+  mask-image: linear-gradient(to right,transparent,black 21%,black 87%,transparent 96%),linear-gradient(to top,transparent,black 8%);
+  mask-composite: intersect;
 }
-.orbits, .planet { position: absolute; pointer-events: none }
-.orbits { width: 172%; top: 50%; left: 50%; transform: translate(-50%,-50%); z-index: -1 }
-.planet {
-  width: 69%;
-  height: auto;
-  bottom: -10%;
-  right: -30%;
-  filter: drop-shadow(-12px 17px 16px #03081277);
-}
+.photo { width: 100%; height: 100%; object-fit: contain; object-position: right bottom; filter: grayscale(1) }
 
-/* Projetos */
-.section { padding-block: clamp(60px, 6vw, 92px); border-top: 1px solid var(--line) }
-#projetos { padding-top: 50px }
-h2 { font-size: clamp(2rem, 3vw, 2.65rem); font-weight: 750 }
-.section-head { justify-content: space-between; flex-wrap: wrap; gap: 26px; margin-bottom: 34px }
-.filters {
-  gap: 3px;
-  padding: 4px;
-  background: #0e1622;
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  font-size: .91rem;
-  color: var(--muted);
-  font-weight: 650;
-}
-.filters button { min-height: 38px; padding: 5px 15px; border-radius: 7px }
-.filters [aria-pressed=true] { color: #c4ddff; background: #243954 }
-.projects { display: grid; gap: 22px }
+/* Índice e projetos */
+.section { padding-block: clamp(60px, 6vw, 96px); border-top: 1px solid #646464 }
+#projetos { padding-top: 0 }
+h2 { font-size: clamp(1.7rem, 2.2vw, 2.2rem); font-weight: 550 }
+.section-head { justify-content: space-between; flex-wrap: wrap; gap: 15px; padding-block: 18px }
+.filters { gap: clamp(24px, 2.6vw, 44px); color: var(--muted); font-size: clamp(.95rem, 1.28vw, 1.2rem) }
+.filters button { position: relative; min-height: 44px }
+.filters [aria-pressed=true] { color: var(--ink) }
+.filters [aria-pressed=true]::after { content: ""; position: absolute; height: 1px; background: currentColor; inset: auto 0 2px }
 .project {
-  background: linear-gradient(110deg,#111c2c,#0e1623 70%);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: clamp(25px, 3vw, 42px);
+  padding-block: clamp(32px, 3.6vw, 56px);
+  border-top: 1px solid var(--line);
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 28px 7%;
-  transition: border-color .22s;
+  gap: 24px 7%;
+  font-size: clamp(1rem, 1.19vw, 1.16rem);
 }
-.project:hover, .project:focus-within { border-color: #475f80 }
-.category { font-weight: 650; font-size: .9rem; gap: 9px }
-.category .icon { width: 23px; height: 23px }
-h3 { font-size: clamp(1.6rem, 2.2vw, 2rem); margin: 12px 0 15px }
-.project p, .details, .stack dd { color: var(--muted); text-wrap: pretty }
-.details { list-style: none; padding: 0; align-self: center }
-.details li { padding-left: 21px; position: relative }
+.category { color: var(--muted); font-size: .92em }
+h3 { font-size: clamp(1.65rem, 2.4vw, 2.5rem); margin: 10px 0 16px; font-weight: 680 }
+.project p, .details, .stack dd { color: #c3c3c3; text-wrap: pretty }
+.details { align-self: center; list-style: none; padding: 0 }
+.details li { position: relative; padding-left: 24px }
 .details li + li { margin-top: 10px }
-.details li::before {
-  content: "";
-  position: absolute;
-  top: .7em;
-  left: 0;
-  width: 5px;
-  height: 5px;
-  background: var(--blue);
-  border-radius: 50%;
-}
-.tags { display: flex; list-style: none; padding: 0; align-items: center; flex-wrap: wrap; gap: 7px }
-.tags li { background: #1b293d; color: #cbd9ef; font-size: .82rem; font-weight: 600; padding: 4px 10px; border-radius: 6px }
-.actions { gap: 26px; font-weight: 700 }
-.actions a:not(:last-child) { color: var(--blue) }
-.actions a:hover, .more:hover, .email a:hover { text-decoration: underline }
-.more { margin-top: 26px; font-weight: 700 }
+.details li::before { content: ""; width: 12px; position: absolute; top: .84em; left: 0; border-top: 1px solid #878787 }
+.tags { display: flex; list-style: none; padding: 0; align-items: center; flex-wrap: wrap; gap: 4px 0; font-size: .9em }
+.tags li:not(:last-child)::after { content: "·"; margin-inline: .6em; color: #969696 }
+.more { margin-top: 15px; font-weight: 650; font-size: 1.05rem }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 10% }
 .split p { margin-top: 22px }
 .stack { align-self: center }
 .stack dt { font-size: 1.13rem; font-weight: 750; margin-bottom: 2px }
 .stack dd + dt { padding-top: 16px; border-top: 1px solid var(--line); margin-top: 16px }
 .email { margin-top: 16px; position: relative; gap: 6px }
-.email a { font-size: clamp(1rem, 1.75vw, 1.4rem); color: var(--blue); overflow-wrap: anywhere }
+.email a { font-size: clamp(1rem, 1.75vw, 1.4rem); color: var(--ink); overflow-wrap: anywhere }
 .email .tool { flex: none }
 #feedback { position: absolute; top: 100%; font-size: .88rem; color: var(--muted) }
 #contato .social { font-size: 1.05rem; justify-content: end }
@@ -242,79 +194,140 @@ footer { border-top: 1px solid var(--line); padding-block: 22px; color: var(--mu
 footer small { font-size: inherit }
 footer a { margin-left: auto }
 
-/* Arena */
-#game {
-  background: #0c1421; color: var(--ink); padding: 0; border: 1px solid #364966;
-  border-radius: 18px; width: min(980px,96vw); max-width: none; max-height: none;
-  height: min(800px,94dvh); overflow: hidden; font-variant-numeric: tabular-nums;
+
+@media (max-width: 1000px) {
+  .hero { min-height: 515px; padding-block: 55px }
+  .portrait { display: flex; align-items: center; height: 94%; width: 55%; right: -4% }
+  .photo { object-position: center }
+  .buttons { gap: 15px }
+  .bio .social { padding-left: 12px; gap: 0 }
+  .bio .social a { width: 39px }
+  .project { gap: 20px 5% }
+  .split { gap: 6% }
 }
-#game[open] { display: flex; flex-direction: column }
-#game::backdrop { background: #030811ec }
-.game-bar { padding: 10px 16px 10px 24px; gap: 4px; border-bottom: 1px solid var(--line) }
-.game-bar h2 { font-size: 1.26rem; margin-right: auto }
-.game-bar [aria-pressed=true] { color: var(--blue); background: #17263b }
+@media (max-width: 800px) {
+  :root { --bar: 66px; --gap: max(20px, 6vw) }
+  .bar { min-height: var(--bar); height: auto; flex-wrap: wrap }
+  .brand img { width: 54px }
+  .bar nav { gap: 12px; font-size: .9rem; justify-content: space-between }
+  .enhanced #menu { display: inline-flex }
+  .enhanced nav { display: none; position: absolute; top: 100%; left: 0; width: 100%; padding: 8px var(--gap) 18px; background: var(--ground); border-bottom: 1px solid var(--line) }
+  #menu[aria-expanded=true] + nav { display: flex }
+  .hero { grid-template-columns: 1fr; padding: 0 0 48px; max-width: 520px }
+  .portrait { position: relative; inset: auto; grid-row: 1; width: 100%; height: clamp(240px, 81vw, 395px); margin-bottom: -12px; mask-image: linear-gradient(to top,transparent 0%,black 31%) }
+  .hero::before { inset: 0 0 53% }
+  h1 { font-size: min(18vw, 6.6rem) }
+  .role { font-size: clamp(1.15rem,5.4vw,1.6rem); margin-top: 6px }
+  .location { font-size: .91rem; margin-top: 3px; gap: 6px }
+  .bio { margin-top: 17px }
+  .bio > p { width: 100%; line-height: 1.62 }
+  .buttons { margin-top: 22px; column-gap: 2vw; justify-content: space-between; flex-wrap: wrap }
+  .button { padding-inline: 11px; min-height: 46px; font-size: .91rem; gap: 6px }
+  .contact-link { font-size: .93rem }
+  .bio .social { gap: 1px; padding-left: 1.7vw; font-size: .98rem }
+  .bio .social a { width: clamp(30px, 8vw, 42px) }
+  .section { padding-block: 46px }
+  .section-head { padding: 26px 0 12px }
+  .section-head .filters { width: 100%; justify-content: space-between; font-size: clamp(.81rem, 3.6vw, 1rem); gap: 6px }
+  .project, .split { grid-template-columns: 1fr; gap: 20px }
+  .project { font-size: .965rem }
+  .more, footer { font-size: .86rem }
+  .split { gap: 32px }
+  #contato .social { justify-content: start; font-size: .94rem; gap: 18px; flex-wrap: wrap }
+}
+@media (max-width: 380px) {
+  .buttons { column-gap: 5px }
+  .contact-link { font-size: .88rem; gap: 2px }
+  .bio .social { padding-left: 0; font-size: .93rem }
+  .bio .social::before { display: none }
+  .bio .social a { width: 30px }
+  .button { padding-inline: 11px }
+  footer { gap: 3px; font-size: .8rem }
+}
+
+/* Pegue o Pombo */
+@font-face {
+  font-family: Silkscreen;
+  src: url("fonts/arcade.woff2") format("woff2");
+  font-display: swap;
+}
+#game {
+  --gold: #ffce75;
+  --pixel: Silkscreen, monospace;
+  width: min(1100px,96vw);
+  height: min(820px,94dvh);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  color: #fffaf0;
+  background: #090916;
+  border: 1px solid #444456;
+  border-radius: 16px;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+#game[open], .arena { display: flex; flex-direction: column }
+#game::backdrop { background: #010105ed }
+#game :focus-visible { outline-color: var(--gold); outline-width: 2px; outline-offset: 3px }
+.game-bar { padding: 8px 15px 8px 24px; gap: 5px; border-bottom: 1px solid #ffffff24 }
+.game-bar h2 { font-size: 1.15rem; font-weight: 700; margin-right: auto }
+.game-bar .tool { color: #d4d2e3 }
+.game-bar [aria-pressed=true] { color: var(--gold) }
 .game-bar [aria-pressed=false] { position: relative }
 .game-bar [aria-pressed=false]::after { content: ""; position: absolute; background: currentColor; width: 26px; height: 2px; rotate: -42deg }
-.hud, .stats { display: grid; grid-template-columns: repeat(4,1fr); text-align: center; font-size: .85rem; color: var(--muted) }
-.hud { padding-block: 12px }
-.hud strong, .stats dd { display: flex; justify-content: center; align-items: center; font-size: 1.2rem; font-weight: 750; color: var(--ink); height: 1.65em; gap: 5px }
-#lives .icon { width: 1em; fill: var(--blue); color: var(--blue) }
-#lives .lost { fill: none; color: #627795 }
-.clock { height: 5px; flex: none; background: var(--line) }
-.clock div { height: 100%; background: var(--blue); transform-origin: left }
-.clock .urgent { background: #ffac8d }
-.arena { flex: 1; position: relative; isolation: isolate; min-height: 0; overflow: hidden; background: radial-gradient(ellipse at 80% 95%, #1c3656, transparent 70%), #080f1e }
-.arena::before { opacity: .95; background-size: 620px auto }
-.arena::after {
-  content: ""; background: url("img/saturno.webp") center/contain no-repeat;
-  width: min(78%,650px); aspect-ratio: 1.44; position: absolute;
-  bottom: -30%; right: -21%; opacity: .17; pointer-events: none; z-index: -1;
+.arena {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  isolation: isolate;
+  background: #090817 url("img/cidade.webp") center bottom / cover no-repeat;
 }
-.panel {
-  display: flex; flex-direction: column; justify-content: safe center; align-items: center;
-  gap: 16px; text-align: center; padding: 26px 18px; position: absolute;
-  inset: 0; overflow: auto; overscroll-behavior: contain;
+.arena::before { content: ""; position: absolute; inset: 0; background: #080719a8; z-index: -1 }
+#game:is([data-screen=play],[data-screen=intro]) .arena::before { background: transparent }
+.scoreboard { margin: 14px clamp(14px, 4vw, 42px) 0; user-select: none }
+.hud, .stats { display: grid; grid-template-columns: repeat(4,1fr); text-align: center; font-weight: 650; color: #d1cfe2 }
+.hud strong, .stats dd {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font: clamp(1.1rem,2.5vw,1.95rem)/1.35 var(--pixel);
+  color: #fff;
+  height: 1.45em;
+  gap: 6px;
 }
-.panel > * { flex-shrink: 0 }
-.panel h3 { margin: 0 }
-.panel p { max-width: 48ch; color: #c8d5e8; line-height: 1.5 }
-.panel .plain { padding: 9px 16px; color: var(--blue); font-weight: 650 }
-.panel .plain:hover { text-decoration: underline }
-.mascot { width: clamp(75px, 13vh, 128px); height: auto }
-#over { gap: 12px }
-#total { color: var(--blue); font-size: 1.4rem; font-weight: 750 }
-.stats { width: min(100%,520px); row-gap: 10px }
-#save { display: flex; gap: 8px; max-width: 100% }
-#save input { min-width: 0; width: 190px; border-radius: 9px; padding: 8px 12px; border: 1px solid #4c637f; background: var(--ground) }
-#save input::placeholder { color: var(--muted) }
-#saved:empty { display: none }
-#scores { padding: 0; width: min(410px,90%); list-style-position: inside; text-align: left; max-height: 22dvh; overflow: auto }
-#scores li { padding: 5px 10px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere }
-#scores b { float: right; padding-left: 8px; color: var(--blue) }
-.instructions { font-size: .84rem; color: var(--muted); padding: 12px; text-align: center }
-.instructions span + span, .arena:has(#over:not([hidden]), #ranking:not([hidden])) + .instructions { display: none }
-@media (pointer: coarse), (max-width: 760px) {
-  .instructions span:first-child { display: none }
-  .instructions span + span { display: inline }
+#score, #total, #game .points { color: var(--gold) }
+#lives .icon { width: .94em; fill: #ff7575; color: #ff9595 }
+#lives .lost { fill: none; color: #817e93 }
+.wave { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 14px; font-size: .94rem; color: #e3dfed; font-weight: 650 }
+.clock { height: 7px; background: #343147; flex: 1 }
+.clock div { height: 100%; background: var(--gold); transform-origin: left }
+.clock .urgent { background: #ff7f75 }
+#time { min-width: 3.5em; text-align: right }
+.field {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  cursor: crosshair;
+  user-select: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
 }
-.field { position: absolute; inset: 0; cursor: crosshair; user-select: none; touch-action: none; overflow: hidden }
-.field:focus-visible { outline-offset: -3px }
-#pigeon, .aim, .effect { position: absolute; left: 0; top: 0; pointer-events: none }
-#pigeon { aspect-ratio: 256 / 197; will-change: transform; filter: drop-shadow(0 6px 4px #02091366) }
+.pigeon, .effect { position: absolute; left: 0; top: 0; pointer-events: none }
+.pigeon { aspect-ratio: 256 / 197; filter: drop-shadow(0 4px 2px #04041399); will-change: transform }
 /* Corpo e asas são três planos do mesmo sprite. A base de cada asa fica fixa. */
-#pigeon span, #pigeon::before, #pigeon::after {
+.pigeon span, .pigeon::before, .pigeon::after {
   content: ""; position: absolute; inset: 0;
   background: url("img/pombo.png") center / contain no-repeat;
 }
-#pigeon span {
+.pigeon span {
   clip-path: polygon(36% 0,64% 0,63% 40%,69% 51%,72% 59%,100% 65%,100% 100%,0 100%,0 59%,29% 58%,31% 51%,37% 40%);
 }
-#pigeon::before, #pigeon::after {
+.pigeon::before, .pigeon::after {
   clip-path: polygon(0 18%,36% 18%,37% 41%,32% 52%,29% 59%,0 59%);
   transform-origin: 32% 48%;
-  animation: flap .42s ease-in-out infinite alternate;
+  animation: flap .31s ease-in-out var(--offset, 0s) infinite alternate;
 }
-#pigeon::after { scale: -1 1; transform-origin: 50% 48%; animation-name: flap-right }
+.pigeon::after { scale: -1 1; transform-origin: 50% 48%; animation-name: flap-right }
 @keyframes flap {
   from { transform: perspective(240px) rotateY(-24deg) rotate(11deg) }
   to { transform: perspective(240px) rotateY(13deg) rotate(-8deg) }
@@ -323,82 +336,91 @@ footer a { margin-left: auto }
   from { transform: translateX(-18%) perspective(240px) rotateY(-24deg) rotate(11deg) translateX(18%) }
   to { transform: translateX(-18%) perspective(240px) rotateY(13deg) rotate(-8deg) translateX(18%) }
 }
-.aim { width: 32px; height: 32px; translate: -50% -50%; border: 2px solid white; border-radius: 50%; box-shadow: 0 1px 4px #07121e }
-.aim::after { content: ""; position: absolute; inset: 11px; background: white; border-radius: 50% }
-.effect { color: #d7e8ff; font-weight: 800; font-size: 1.14rem; text-shadow: 0 2px 3px #0b101b; translate: -50% -50%; white-space: nowrap }
-.spark { border-radius: 50%; background: #accfff; width: 5px; height: 5px }
 
-@media (max-width: 960px) {
-  :root { --gap: 5vw }
-  .bio > p, .split p { font-size: 1rem }
-  .portrait { width: 70%; margin-left: 1% }
-  .orbits { width: 165% }
-  .hero { min-height: 570px }
-  .project { gap: 23px 5% }
-  .split { gap: 6% }
-  .section-head { gap: 20px }
+.effect {
+  translate: -50% -50%;
+  font-size: clamp(.98rem,2vw,1.25rem);
+  text-shadow: 0 2px 2px #050416, 1px 0 3px #050416;
+  font-weight: 800;
+  white-space: nowrap;
+  color: #ffaea0;
 }
+.feather { background: #faf5ef; width: 6px; height: 14px; border-radius: 100% 0 90% 0 }
+.panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  align-items: center;
+  text-align: center;
+  position: absolute;
+  inset: 0;
+  padding: 24px 18px 9%;
+  gap: 18px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.panel > * { flex-shrink: 0 }
+.panel h3 { margin: 0; font: clamp(1.8rem, 4vw, 3.5rem)/1 var(--pixel); text-shadow: 0 4px #553a55 }
+.panel p { max-width: 45ch; color: #efebf5; font-size: 1.04rem; line-height: 1.5; text-wrap: balance }
+#intro h3 { font-size: clamp(2.6rem, 6.5vw, 5.2rem); line-height: .98; letter-spacing: -.07em }
+#intro h3 span { color: var(--gold); text-shadow: 0 5px #833d30 }
+#intro .mascot { position: relative; width: clamp(100px, 16vh, 146px) }
+#game .button { font-size: 1rem; min-height: 46px; border: 1px solid #76768b; background: #1a192e; border-radius: 6px; font-weight: 800 }
+#game .button:hover, #game .plain:hover { color: var(--gold) }
+#game .primary {
+  color: #221628;
+  background: var(--gold);
+  border: 2px solid #ffe3a3;
+  box-shadow: 0 4px #a25536;
+  padding: 12px 28px;
+}
+#game .primary:not(:disabled):hover { color: #221628; background: #ffe1a4 }
+#game .primary:active { transform: translateY(3px); box-shadow: 0 1px #a25536 }
+#game .plain { min-height: 44px; padding-inline: 12px; font-weight: 700; text-shadow: 0 1px 3px #05051a }
+#over { gap: 12px; padding-bottom: 24px }
+#over #total { color: var(--gold); font: clamp(1.3rem, 3vw, 2rem) var(--pixel) }
+#over #rounds { font-size: .94rem }
+.stats { width: min(100%,530px); row-gap: 10px; margin-block: 10px; font-size: .88rem }
+.stats dd { font-size: 1.4rem }
+#save { display: flex; gap: 8px; max-width: 100% }
+#save input { min-width: 0; width: 185px; border-radius: 6px; padding: 8px 12px; border: 1px solid #817f92; background: #0c0b1e; caret-color: var(--gold) }
+#save input::placeholder { color: #c7c4d6 }
+#saved:empty { display: none }
+#scores { padding: 0; width: min(440px, 90%); list-style-position: inside; text-align: left; max-height: 25dvh; overflow: auto }
+#scores li { padding: 7px 10px; border-bottom: 1px solid #ffffff45; overflow-wrap: anywhere }
+#scores b { float: right; padding-left: 8px; color: var(--gold) }
+#ranking .filters { gap: 34px; color: #e5dfef }
+#ranking [aria-pressed=true] { color: var(--gold) }
+
 @media (max-width: 760px) {
-  :root { --bar: 66px; --gap: max(20px, 6vw) }
-  .bar { min-height: var(--bar); height: auto; flex-wrap: wrap }
-  .brand { font-size: 1.14rem }
-  .brand img { width: 34px; height: 34px }
-  .bar nav { gap: 16px; font-size: .9rem; justify-content: space-between }
-  .enhanced #menu { display: inline-flex }
-  .enhanced nav { display: none; position: absolute; top: 100%; left: 0; width: 100%; padding: 8px var(--gap) 18px; background: var(--ground); border-bottom: 1px solid var(--line) }
-  #menu[aria-expanded=true] + nav { display: flex }
-  .hero { grid-template-columns: 1fr; padding: 54px 0 56px; max-width: 520px; text-align: center }
-  .portrait { grid-column: 1; grid-row: 1; width: clamp(142px, 42vw, 200px); margin: 0 0 38px; aspect-ratio: 1 / 1.08 }
-  .photo { border-radius: 16px }
-  .orbits { width: 174% }
-  .planet { width: 74%; right: -35%; bottom: -14% }
-  h1 { font-size: clamp(3.1rem, 12.6vw, 4.1rem) }
-  .role { font-size: clamp(1.06rem, 4.8vw, 1.3rem); margin-top: 7px }
-  .location { font-size: .875rem; margin-top: 4px }
-  .bio { margin-top: 17px; padding: 0 }
-  .bio > p { line-height: 1.68 }
-  .buttons, .bio .social { justify-content: center; gap: 10px }
-  .buttons { margin-top: 24px }
-  .button { padding-inline: 18px; font-size: .925rem; gap: 9px; min-height: 48px }
-  .bio .social, #contato .social { font-size: .895rem; gap: 18px; margin-top: 14px }
-  #inicio { background: radial-gradient(ellipse 80% 43% at 50% 23%, #162d4d, transparent), var(--ground) }
-  #inicio::before { mask-image: linear-gradient(#000 16%, transparent 80%) }
-  .section { padding-block: 46px }
-  .section-head { margin-bottom: 22px }
-  h2 { font-size: clamp(1.64rem, 6.6vw, 2rem) }
-  .section-head .filters { width: 100%; justify-content: space-between }
-  .filters button { padding-inline: 8px; font-size: clamp(.78rem, 3.25vw, .95rem); flex: auto }
-  .project, .split { grid-template-columns: 1fr; gap: 22px }
-  .project { font-size: .96rem; padding: 23px }
-  .actions { padding-top: 10px; border-top: 1px solid var(--line) }
-  .more, footer { font-size: .86rem }
-  .split { gap: 32px }
-  #contato .social { justify-content: start }
   #game { width: 100%; height: 100dvh; border: 0; border-radius: 0 }
-  .game-bar { padding: 8px 10px; gap: 1px }
-  .game-bar h2 { font-size: 1rem }
-  .hud, .stats { font-size: .77rem }
-  .hud strong, .stats dd { font-size: 1rem; gap: 3px }
-  .instructions { font-size: .75rem }
-  .arena::after { bottom: -5% }
+  .game-bar { padding: max(6px,env(safe-area-inset-top)) 9px 6px; gap: 1px }
+  .game-bar h2 { font-size: 1rem; padding-left: 4px }
+  .hud, .stats, .wave { font-size: .81rem }
+  .hud strong { font-size: clamp(.88rem, 3.95vw, 1.23rem); gap: 3px }
+  .wave { gap: 10px }
+  .panel { padding-bottom: 15vh }
   .stats { grid-template-columns: repeat(2, 1fr) }
+  #intro h3 span { display: block; font-size: 1.32em }
+  .panel p { font-size: .97rem }
 }
 @media (max-width: 380px) {
-  .filters button { padding-inline: 3px }
-  .buttons .button { padding-inline: 12px }
-  .social a { gap: 5px }
-  .bio .social, #contato .social { gap: 12px }
   .game-bar .tool { width: 38px }
   .game-bar h2 { max-width: 100px }
-  footer { gap: 3px; font-size: .8rem }
+  .scoreboard { margin-inline: 7px }
+  .hud strong { letter-spacing: -.08em }
 }
-@media (max-height: 570px) {
+@media (max-height: 640px) {
   #game { height: 100dvh }
-  .instructions, .mascot { display: none }
-  .hud { padding: 4px 0 }
+  #intro .mascot { display: none }
   .game-bar { padding-block: 2px }
-  .panel { gap: 10px; padding: 16px; font-size: .88rem }
-  .panel h3 { font-size: 1.4rem }
+  .panel { gap: 12px; padding: 16px }
+  .panel h3, #intro h3 { font-size: 1.75rem }
+  #intro h3 span { display: inline; font-size: inherit }
+  .panel p { font-size: .91rem }
+  .scoreboard { margin-top: 6px }
+  .wave { margin-top: 3px }
+  .hud strong { font-size: 1rem }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto }

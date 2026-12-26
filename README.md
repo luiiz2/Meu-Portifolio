@@ -29,11 +29,11 @@ O site não precisa de instalação de pacotes, compilação ou variáveis de am
 
 O pequeno pássaro no rodapé abre a arena. A contagem começa em **Iniciar partida**.
 
-- Clique ou toque no pombo. Pelo teclado, mova a mira com as setas ou WASD e capture com Espaço ou Enter.
-- A partida começa com três vidas. Errar ou deixar o tempo esgotar custa uma vida e interrompe a sequência.
+- Use o botão principal do mouse ou toque na tela para capturar. A primeira revoada tem um pombo. A segunda e a terceira têm dois. A partir da quarta, há três. Capture todos em qualquer ordem antes de acabar o tempo.
+- A partida começa com três vidas. Um erro custa uma vida e interrompe a sequência. Se o tempo acabar, a revoada incompleta custa uma vida, independentemente de quantos pombos sobraram.
 - As primeiras três capturas valem 100 pontos cada. A cada três acertos consecutivos, o multiplicador das próximas capturas sobe um nível, até 5×. A precisão é a proporção de tentativas que acertaram o pombo. Fugas sem tentativa ficam fora do cálculo.
 - Esc pausa a partida e, na pausa, fecha o jogo. Sair da aba também pausa. Efeitos sintetizados com Web Audio e música têm controles independentes.
-- A velocidade e o tempo de captura variam com o progresso. O movimento usa o intervalo entre quadros de `requestAnimationFrame`. A preferência de redução de movimento desativa as partículas, a vibração e o movimento das asas.
+- A velocidade aumenta com o progresso. O relógio dá tempo extra às revoadas maiores. O movimento usa o intervalo entre quadros de `requestAnimationFrame`. A preferência de redução de movimento desativa as partículas, a vibração e o movimento das asas.
 
 O ranking guarda a melhor pontuação por nome em `pigeonPointsV2`. O recorde e o último nome usam `pigeonBestV2` e `pigeonNameV2`. A aba **Histórico** lê `pigeonLeaderboard` e `pigeonHighScore` sem alterar os dados anteriores. Os dados são locais a cada navegador e origem. Um preview da Vercel não compartilha o histórico do domínio de produção.
 
@@ -42,7 +42,7 @@ O ranking guarda a melhor pontuação por nome em `pigeonPointsV2`. O recorde e 
 - [index.html](index.html) contém o conteúdo, as categorias, o diálogo do jogo e os metadados de SEO, Open Graph e Twitter Card.
 - [styles.css](styles.css) define a apresentação, os estados de interação, os tamanhos responsivos e a arena.
 - [script.js](script.js) gerencia navegação, filtros, cópia, simulação, controles, áudio e ranking.
-- [img](img/) contém o retrato, o pombo, os vetores e a renderização original de Saturno. A trilha [pegue-o-pombo.mp3](pegue-o-pombo.mp3) é carregada sob demanda.
+- [img](img/) contém a foto original, o retrato monocromático criado com IA a partir dela, o pombo, os vetores e a cidade em pixel art gerada para o jogo. A trilha [pegue-o-pombo.mp3](pegue-o-pombo.mp3) é carregada sob demanda.
 
 Para adicionar um projeto, edite um artigo em `#projetos`. Use a categoria `web`, `desktop` ou `auto` em `data-category` e mantenha o identificador do título único. Ao trocar imagens com cache imutável, use um novo nome de arquivo.
 
@@ -55,4 +55,4 @@ Para adicionar um projeto, edite um artigo em `#projetos`. Use a categoria `web`
 
 ## Licenças
 
-Código sob [licença MIT](LICENSE). A fonte Manrope é distribuída sob a [SIL Open Font License](fonts/OFL.txt). Os ícones de interface do Lucide seguem as [licenças incluídas](img/lucide-LICENSE.txt).
+Código sob [licença MIT](LICENSE). As fontes [Manrope](fonts/OFL.txt) e [Silkscreen](fonts/Silkscreen-OFL.txt) são distribuídas sob a SIL Open Font License. Os ícones de interface do Lucide seguem as [licenças incluídas](img/lucide-LICENSE.txt).
