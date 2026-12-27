@@ -113,6 +113,18 @@ function leaderboard(key) {
   } catch { return []; }
 }
 
+async function rankingApi(body) {
+  const options = { signal: AbortSignal.timeout(6000) };
+  if (body) {
+    options.method = "POST";
+    options.headers = { "Content-Type": "application/json" };
+    options.body = JSON.stringify(body);
+  }
+  const response = await fetch("/api/ranking", options);
+  if (!response.ok) throw new Error("Ranking indisponível");
+  return response.json();
+}
+
 function gameAudio() {
   const dialog = $("#game");
   const track = $("#track");
@@ -300,6 +312,12 @@ function pigeonGame() {
   const nameKey = "pigeonNameV2";
   const scores = leaderboard("pigeonPointsV2");
   const legacy = leaderboard("pigeonLeaderboard");
+  const onlineSupported = /^https?:$/.test(location.protocol) && typeof crypto.randomUUID === "function";
+  const onlineTab = $("#online");
+  const shareScore = $("#share-score");
+  const saveButton = $("#save button");
+  let rankingRequest = 0;
+  let playerId = read("pigeonOnlinePlayer", "");
   const number = value => value.toLocaleString("pt-BR");
   let best = Math.max(Number(read("pigeonBestV2", 0)) || 0, scores[0]?.score || 0);
   let game, state, previousScreen, frame, lastFrame;
@@ -377,6 +395,15 @@ function pigeonGame() {
 
   function start() {
     reset();
+    game.events = "";
+    if (onlineSupported && navigator.onLine) {
+      if (!playerId) {
+        playerId = crypto.randomUUID();
+        write("pigeonOnlinePlayer", playerId);
+      }
+      game.ticket = rankingApi({ action: "start", player: playerId })
+        .then(data => data.ticket).catch(() => null);
+    }
     show("play");
     spawn();
     audio.start();
@@ -529,6 +556,7 @@ function pigeonGame() {
   }
 
   function miss(x, y, expired) {
+    game.events += expired ? "t" : "m";
     game.lives--;
     game.combo = 0;
     feedback(expired ? "Tempo esgotado" : "−1 vida", x, y, false);
@@ -545,6 +573,7 @@ function pigeonGame() {
   }
 
   function capture(bird) {
+    game.events += "c";
     const bonus = multiplier();
     wave.caught++;
     game.hits++;
@@ -603,33 +632,55 @@ function pigeonGame() {
     $("#record").textContent = number(best);
     $("#saved").textContent = "";
     $("#save").hidden = false;
+    saveButton.disabled = false;
+    shareScore.checked = false;
+    shareScore.closest("label").hidden = !game.ticket || !game.score || game.events.length > 2048;
     $("#nick").value = read(nameKey, read("lastPlayerName", "")).slice(0,20);
   }
 
-  $("#save").onsubmit = e => {
+  $("#save").onsubmit = async e => {
     e.preventDefault();
-    const name = $("#nick").value.trim();
-    if (!name || state !== "over") return;
+    const name = $("#nick").value.trim().normalize("NFC");
+    if (!name || state !== "over" || saveButton.disabled) return;
+    if (shareScore.checked && !/^[\p{L}\p{N}][\p{L}\p{M}\p{N} ._'’-]{0,19}$/u.test(name)) {
+      $("#saved").textContent = "Comece o apelido com letra ou número. Use até 20 caracteres.";
+      $("#nick").focus();
+      return;
+    }
     const player = scores.find(row => row.name.toLowerCase() === name.toLowerCase());
     if (player) player.score = Math.max(player.score, game.score);
     else scores.push({name, score: game.score});
     scores.sort((a,b) => b.score - a.score);
     const saved = write("pigeonPointsV2", JSON.stringify(scores));
     write(nameKey, name);
-    $("#saved").textContent = saved ? "Sua melhor pontuação está no ranking." :
-      "Armazenamento indisponível. Ranking salvo só nesta sessão.";
+    const localMessage = saved ? "Placar salvo neste navegador." : "Placar local salvo só nesta sessão.";
+    let message = localMessage;
+    if (shareScore.checked) {
+      const match = game;
+      saveButton.disabled = true;
+      $("#saved").textContent = localMessage + " Publicando…";
+      try {
+        const ticket = await match.ticket;
+        if (!ticket) throw new Error("Partida sem conexão");
+        const { result } = await rankingApi({ player: playerId, name, ticket, events: match.events });
+        if (result === "saved") message = "Pontuação publicada no ranking online. " + localMessage;
+        else if (result === "unchanged") message = "Seu melhor resultado online já está no placar. " + localMessage;
+        else message = "Esta partida ficou fora do top 100. " + localMessage;
+      } catch {
+        if (game === match) {
+          $("#saved").textContent = localMessage + " O envio ao ranking online falhou.";
+          saveButton.disabled = false;
+        }
+        return;
+      }
+      if (game !== match) return;
+    }
+    $("#saved").textContent = message;
     $("#save").hidden = true;
-    $("#over .ranking-open").focus();
+    if (state === "over") $("#over .ranking-open").focus();
   };
 
-  function listScores(history) {
-    $("#points").setAttribute("aria-pressed", !history);
-    $("#history").setAttribute("aria-pressed", history);
-    const rows = history ? legacy : scores;
-    const oldBest = Math.max(Number(read("pigeonHighScore", 0)) || 0, legacy[0]?.score || 0);
-    const info = history ? "Recorde anterior de " + number(oldBest) + " capturas." :
-      "Melhor pontuação por jogador neste navegador.";
-    $("#unit").textContent = info + (rows.length ? "" : " Nenhum nome salvo.");
+  function drawScores(rows) {
     const list = $("#scores");
     list.replaceChildren();
     for (const row of rows) {
@@ -640,6 +691,40 @@ function pigeonGame() {
       list.append(item);
     }
     list.scrollTop = 0;
+  }
+
+  async function listScores(tab) {
+    const request = ++rankingRequest;
+    for (const button of [onlineTab, $("#points"), $("#history")]) {
+      button.setAttribute("aria-pressed", String(button.id === tab));
+    }
+    const status = $("#unit");
+    if (tab === "online") {
+      drawScores([]);
+      if (!onlineSupported) {
+        status.textContent = "Abra o jogo no site para consultar o ranking online.";
+        return;
+      }
+      status.textContent = "Carregando ranking online…";
+      try {
+        const { entries } = await rankingApi();
+        if (request !== rankingRequest || state !== "ranking") return;
+        drawScores(entries);
+        status.textContent = entries.length ? "As 100 melhores pontuações." : "O ranking online ainda está vazio.";
+      } catch {
+        if (request === rankingRequest && state === "ranking") {
+          status.textContent = "Ranking online indisponível. Seus placares estão na aba Local.";
+        }
+      }
+      return;
+    }
+    const history = tab === "history";
+    const rows = history ? legacy : scores;
+    const oldBest = Math.max(Number(read("pigeonHighScore", 0)) || 0, legacy[0]?.score || 0);
+    const info = history ? "Recorde anterior de " + number(oldBest) + " capturas." :
+      "Melhor pontuação por jogador neste navegador.";
+    status.textContent = info + (rows.length ? "" : " Nenhum nome salvo.");
+    drawScores(rows);
   }
 
   function pause() {
@@ -678,13 +763,15 @@ function pigeonGame() {
     show("play");
     fly();
   };
-  $("#points").onclick = () => listScores(false);
-  $("#history").onclick = () => listScores(true);
+  onlineTab.onclick = () => listScores("online");
+  $("#points").onclick = () => listScores("points");
+  $("#history").onclick = () => listScores("history");
   $("#back").onclick = back;
   all(".ranking-open").forEach(button => button.onclick = () => {
     previousScreen = state;
-    listScores(false);
-    show("ranking", "#points");
+    const tab = onlineSupported ? "online" : "points";
+    show("ranking", "#" + tab);
+    listScores(tab);
   });
   dialog.addEventListener("cancel", e => {
     e.preventDefault();

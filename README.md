@@ -60,7 +60,11 @@ O pequeno pássaro no rodapé abre a arena. Para ir direto ao jogo, acrescente `
 - Abra **Ajustar volume** para regular a música e os efeitos separadamente. O cronômetro fica parado enquanto o painel está aberto. O jogo guarda os níveis de volume e o estado dos botões de som neste navegador.
 - A velocidade aumenta com o progresso. O relógio dá tempo extra às revoadas maiores. As rotas alternam entre arcos e voos em faixas separadas. Cada acerto desacelera os outros pombos por 220 ms sem parar o relógio. A mira aceita o corpo e as asas do SVG, com tolerância maior ao toque. O movimento usa o intervalo entre quadros de `requestAnimationFrame`. A preferência de redução de movimento desativa as partículas, a vibração e o movimento das asas.
 
-O ranking guarda a melhor pontuação por nome em `pigeonPointsV2`. O recorde e o último nome usam `pigeonBestV2` e `pigeonNameV2`. A aba **Histórico** lê `pigeonLeaderboard` e `pigeonHighScore` sem alterar os dados anteriores. Os dados são locais a cada navegador e origem. Um preview da Vercel não compartilha o histórico do domínio de produção.
+No fim da partida, marque **Publicar apelido e pontos no ranking online** antes de salvar para competir no placar global. O servidor calcula os pontos a partir dos eventos da partida e mantém as 100 melhores pontuações, com um recorde por navegador. A revisão dos eventos valida as regras de pontuação e a duração mínima, mas não detecta toda forma de automação.
+
+A aba **Local** guarda a melhor pontuação por nome em `pigeonPointsV2`. O recorde e o último nome usam `pigeonBestV2` e `pigeonNameV2`. A aba **Histórico** lê `pigeonLeaderboard` e `pigeonHighScore` sem alterar os dados anteriores. Esses placares continuam disponíveis sem conexão. Os dados locais são próprios de cada navegador e origem.
+
+O endpoint [api/ranking.mjs](api/ranking.mjs) usa um Vercel Blob privado ligado ao projeto e a variável sensível `PIGEON_RANKING_SECRET` para assinar as partidas. Configure `PIGEON_RANKING_SCOPE=production` apenas no ambiente de produção para que as prévias usem um arquivo de teste distinto. O servidor estático local é suficiente para jogar e consultar os dados locais.
 
 ## Manutenção
 

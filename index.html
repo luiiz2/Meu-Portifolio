@@ -22,8 +22,8 @@
   <meta name="twitter:image:alt" content="Retrato de Luiz Artur">
   <link rel="icon" href="img/la.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=9">
-  <script src="script.js?v=6" defer></script>
+  <link rel="stylesheet" href="styles.css?v=10">
+  <script src="script.js?v=7" defer></script>
 </head>
 <body>
   <a href="#principal" class="skip">Ir para o conteúdo</a>
@@ -345,9 +345,10 @@
           <div><dt>Recorde</dt><dd id="record"></dd></div>
         </dl>
         <form id="save">
-          <label for="nick" class="sr">Seu nome no ranking</label>
-          <input id="nick" maxlength="20" placeholder="Seu nome" required pattern=".*\S.*" autocomplete="off">
+          <label for="nick" class="sr">Seu apelido no ranking</label>
+          <input id="nick" maxlength="20" placeholder="Seu apelido" required pattern=".*\S.*" autocomplete="off">
           <button class="button" type="submit">Salvar</button>
+          <label class="share-score" hidden><input id="share-score" type="checkbox"> Publicar apelido e pontos no ranking online</label>
         </form>
         <p role="status" id="saved"></p>
         <button class="button primary" id="again"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#rotate-ccw"></use></svg> Jogar de novo</button>
@@ -355,12 +356,13 @@
       </div>
       <div class="panel" id="ranking" hidden>
         <svg class="trophy" viewBox="0 0 24 24" aria-hidden="true"><use href="#cup"/></svg>
-        <h3>Ranking local</h3>
+        <h3>Ranking</h3>
         <div class="filters">
-          <button id="points" aria-pressed="true">Pontos</button>
+          <button id="online" aria-pressed="true">Online</button>
+          <button id="points" aria-pressed="false">Local</button>
           <button id="history" aria-pressed="false">Histórico</button>
         </div>
-        <p id="unit"></p>
+        <p id="unit" role="status"></p>
         <ol id="scores"></ol>
         <button class="button" id="back">Voltar</button>
       </div>

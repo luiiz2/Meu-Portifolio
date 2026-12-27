@@ -580,7 +580,20 @@ footer a { margin-left: auto }
 #scores { padding: 0; width: min(440px, 95%); list-style-position: inside; text-align: left; max-height: 25dvh; overflow: auto }
 #scores li { padding: 7px 10px; border-bottom: 1px solid #ffffff45; overflow-wrap: anywhere }
 #scores b { float: right; padding-left: 8px; color: var(--gold) }
-#ranking .filters { gap: 34px; color: #e5efff }
+#ranking .filters { gap: clamp(16px, 5vw, 34px); color: #e5efff }
+.share-score {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  font-size: .85rem;
+  text-align: left;
+  cursor: pointer;
+}
+#save { display: grid; grid-template-columns: minmax(0, 1fr) auto }
+#save input[type=checkbox] { width: 17px; height: 17px; accent-color: var(--gold); flex: none }
 #ranking [aria-pressed=true] { color: var(--gold) }
 
 @media (max-width: 760px), (max-height: 600px) {
