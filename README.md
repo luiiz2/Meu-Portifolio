@@ -4,6 +4,29 @@
 
 Portfólio estático em português com apresentação, projetos filtráveis, formação, tecnologias e contato. O conteúdo e os links estão no HTML. A navegação, os filtros, a cópia do e-mail e o jogo usam JavaScript puro.
 
+## Capturas
+
+<p align="center">
+  <img src="docs/images/apresentacao.png" alt="Tela inicial do portfólio no desktop" width="760">
+</p>
+
+<details>
+<summary>Ver mais capturas (Projetos, Pegue o Pombo e Mobile)</summary>
+
+<p align="center">
+  <img src="docs/images/projetos.png" alt="Seção de projetos filtráveis" width="760">
+</p>
+
+<p align="center">
+  <img src="docs/images/pegue-o-pombo.png" alt="Mini-game Pegue o Pombo integrado no portfólio" width="760">
+</p>
+
+<p align="center">
+  <img src="docs/images/mobile.png" alt="Visualização completa em celular" width="260">
+</p>
+
+</details>
+
 ## Rodar localmente
 
 Com Python 3 instalado, execute na raiz do repositório:
