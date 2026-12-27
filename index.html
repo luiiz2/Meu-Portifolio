@@ -22,8 +22,8 @@
   <meta name="twitter:image:alt" content="Retrato de Luiz Artur">
   <link rel="icon" href="img/la.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=8">
-  <script src="script.js?v=5" defer></script>
+  <link rel="stylesheet" href="styles.css?v=9">
+  <script src="script.js?v=6" defer></script>
 </head>
 <body>
   <a href="#principal" class="skip">Ir para o conteúdo</a>
@@ -238,6 +238,21 @@
       <div class="personal" role="img" title="Recorde"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#cup"/></svg><span id="personal"></span></div>
       <button class="tool" id="sound" aria-label="Efeitos sonoros" aria-pressed="true" title="Efeitos sonoros"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#volume-2"></use></svg></button>
       <button class="tool" id="music" aria-label="Música" aria-pressed="true" title="Música"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#music"></use></svg></button>
+      <button class="tool" id="volume" aria-label="Ajustar volume" aria-controls="volume-settings" aria-expanded="false" title="Ajustar volume">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h6m4 0h8M3 12h11m4 0h3M3 18h3m4 0h11M9 3v6m9 0v6M6 15v6"/></svg>
+      </button>
+      <div id="volume-settings" role="group" aria-label="Volume" hidden>
+        <div class="volume-row">
+          <label for="music-volume">Música</label>
+          <output for="music-volume" aria-hidden="true">100%</output>
+          <input id="music-volume" type="range" min="0" max="100" value="100">
+        </div>
+        <div class="volume-row">
+          <label for="sound-volume">Efeitos sonoros</label>
+          <output for="sound-volume" aria-hidden="true">100%</output>
+          <input id="sound-volume" type="range" min="0" max="100" value="100">
+        </div>
+      </div>
       <button class="tool" id="pause" aria-label="Pausar" title="Pausar (Esc)" disabled><svg class="icon" aria-hidden="true"><use href="img/icons.svg#pause"></use></svg></button>
       <button class="tool" id="close" aria-label="Sair do jogo" title="Sair do jogo"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#x"></use></svg></button>
     </div>

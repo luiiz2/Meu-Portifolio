@@ -357,6 +357,8 @@ footer a { margin-left: auto }
 [data-screen=play][data-sky="2"] .horizon::after { opacity: .76 }
 #game:not([data-screen=intro],[data-screen=play]) .horizon::after { background: #071936d9 }
 .game-bar {
+  position: relative;
+  z-index: 2;
   justify-content: flex-end;
   padding: 15px 20px;
   gap: 9px;
@@ -376,8 +378,39 @@ footer a { margin-left: auto }
 .game-bar [aria-pressed=true] { color: var(--gold) }
 .game-bar [aria-pressed=false] { position: relative }
 .game-bar [aria-pressed=false]::after { content: ""; position: absolute; background: currentColor; width: 26px; height: 2px; rotate: -42deg }
+#volume[aria-expanded=true] { color: var(--gold); background: #365585 }
+#volume-settings {
+  position: absolute;
+  inset: calc(100% + 4px) 12px auto auto;
+  width: min(280px, calc(100vw - 24px));
+  padding: 12px 16px;
+  border: 1px solid #526d96;
+  border-radius: 14px;
+  background: #111f3d;
+  box-shadow: 0 6px 20px #08112899;
+}
+.volume-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0 16px;
+  font-size: .88rem;
+  font-weight: 700;
+}
+.volume-row + .volume-row { margin-top: 6px }
+.volume-row output { color: var(--gold) }
+.volume-row input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 36px;
+  margin: 0;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
 #pause:disabled { display: none }
 .personal { display: flex; align-items: center; gap: 9px; width: auto; padding: 0 16px 0 10px; border-radius: 24px; margin-right: auto; font: 1.22rem var(--type) }
+.game-bar .tool { flex: none }
+#personal { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .personal .icon, .choices .icon { width: 26px; height: 26px }
 .arena { flex: 1; min-height: 0; position: relative }
 .panel {
@@ -487,7 +520,7 @@ footer a { margin-left: auto }
 [data-screen=play] .personal { display: none }
 .scoreboard { background: #111f3de8; padding: 8px 24px 10px; user-select: none }
 .hud, .stats { display: grid; grid-template-columns: repeat(4,1fr); text-align: center; font-size: .9rem; font-weight: 700; color: #d0e5ff }
-.hud { margin-right: 220px; padding-bottom: 6px }
+.hud { margin-right: 270px; padding-bottom: 6px }
 .hud strong, .stats dd {
   display: flex;
   justify-content: center;
@@ -557,7 +590,7 @@ footer a { margin-left: auto }
   .personal { padding: 0 10px; gap: 6px; font-size: 1.04rem }
   .wave { gap: 8px; font-size: .8rem }
   .scoreboard { padding: 5px 12px 7px }
-  .hud { margin-right: 196px; font-size: .8rem }
+  .hud { margin-right: 236px; font-size: .8rem }
   .hud strong { gap: 2px }
   .meter { width: 56px }
   .panel { padding-inline: 12px }
@@ -574,7 +607,7 @@ footer a { margin-left: auto }
   #intro { padding-bottom: min(15dvh,110px) }
 }
 @media (max-width: 640px) {
-  [data-screen=play] .game-bar { position: static; background: #111f3de8 }
+  [data-screen=play] .game-bar { position: relative; background: #111f3de8 }
   [data-screen=play] .personal { display: flex }
   .hud { margin-right: 0; grid-template-columns: 1fr 1fr 1fr }
   .hud > :last-child { display: none }
@@ -605,7 +638,7 @@ footer a { margin-left: auto }
   #intro { gap: 5px }
   #intro p { line-height: 1.2 }
   .cover { width: min(68%, 106dvh) }
-  .hud { margin-right: 182px; grid-template-columns: repeat(3,1fr); font-size: .74rem; padding-bottom: 1px }
+  .hud { margin-right: 226px; grid-template-columns: repeat(3,1fr); font-size: .74rem; padding-bottom: 1px }
   .hud > :last-child { display: none }
   .game-bar .tool { width: 40px; height: 40px }
   [data-screen=play] .game-bar { position: absolute; background: none }

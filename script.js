@@ -114,19 +114,52 @@ function leaderboard(key) {
 }
 
 function gameAudio() {
+  const dialog = $("#game");
   const track = $("#track");
-  const music = $("#music");
-  const sound = $("#sound");
+  const button = $("#volume");
+  const settings = $("#volume-settings");
+  const music = channel("music");
+  const sound = channel("sound");
+  const musicGain = .21;
   let context, effects, backing;
   let playing = false;
-  track.volume = .24;
 
-  function toggle(button, enabled) {
-    button.setAttribute("aria-pressed", String(enabled));
-    write("pigeonAudio:" + button.id, String(enabled));
+  function channel(id) {
+    const slider = $("#" + id + "-volume");
+    const saved = Number(read("pigeonVolume:" + id, "100"));
+    slider.value = Number.isFinite(saved) ? clamp(saved, 0, 100) : 100;
+    return {
+      id,
+      slider,
+      button: $("#" + id),
+      output: $('output[for="' + slider.id + '"]'),
+      muted: read("pigeonAudio:" + id, "true") !== "true"
+    };
   }
-  for (const button of [music, sound]) {
-    button.setAttribute("aria-pressed", read("pigeonAudio:" + button.id, "true") === "true");
+
+  function level(channel) {
+    return channel.muted ? 0 : channel.slider.valueAsNumber / 100;
+  }
+
+  function updateControls(channel) {
+    const percentage = channel.slider.value + "%";
+    channel.button.setAttribute("aria-pressed", String(level(channel) > 0));
+    channel.slider.setAttribute("aria-valuetext", percentage);
+    channel.output.value = percentage;
+  }
+
+  function setMuted(channel, muted) {
+    channel.muted = muted;
+    write("pigeonAudio:" + channel.id, String(!muted));
+  }
+
+  function updateGains() {
+    if (context) {
+      backing.gain.setTargetAtTime(musicGain * level(music), context.currentTime, .015);
+      effects.gain.setTargetAtTime(level(sound), context.currentTime, .015);
+    } else {
+      track.volume = musicGain * level(music);
+    }
   }
 
   function unlock() {
@@ -134,10 +167,11 @@ function gameAudio() {
     if (!context) {
       context = new AudioContext();
       effects = context.createGain();
+      effects.gain.value = level(sound);
       effects.connect(context.destination);
       // O ganho da trilha também funciona em dispositivos que ignoram audio.volume.
       backing = context.createGain();
-      backing.gain.value = .21;
+      backing.gain.value = musicGain * level(music);
       backing.connect(context.destination);
       context.createMediaElementSource(track).connect(backing);
       track.volume = 1;
@@ -146,15 +180,13 @@ function gameAudio() {
   }
 
   function syncMusic() {
-    if (!playing || music.ariaPressed !== "true") return track.pause();
-    track.play().catch(error => {
-      if (error.name !== "AbortError") music.setAttribute("aria-pressed", "false");
-    });
+    if (!playing || !level(music)) return track.pause();
+    if (track.paused) track.play().catch(() => {});
   }
 
   // Ataque arredondado e uma harmônica curta dão corpo à nota sem apito contínuo.
   function note(hz, delay = 0, volume = .1, duration = .19, glide = 1) {
-    if (!context || sound.ariaPressed !== "true") return;
+    if (!context || !level(sound)) return;
     const at = context.currentTime + delay;
     function voice(freq, level, length) {
       const osc = context.createOscillator();
@@ -172,18 +204,66 @@ function gameAudio() {
     voice(hz * 2.01, volume * .32, duration * .48);
   }
 
-  music.onclick = () => {
-    toggle(music, music.ariaPressed !== "true");
-    unlock();
-    syncMusic();
+  for (const channel of [music, sound]) {
+    updateControls(channel);
+    channel.button.onclick = () => {
+      const enable = !level(channel);
+      if (enable && channel.slider.valueAsNumber === 0) {
+        channel.slider.value = 100;
+        write("pigeonVolume:" + channel.id, channel.slider.value);
+      }
+      setMuted(channel, !enable);
+      unlock();
+      updateControls(channel);
+      updateGains();
+      if (channel === music) syncMusic();
+      else note(523);
+    };
+    channel.slider.oninput = () => {
+      if (channel.muted && channel.slider.valueAsNumber > 0) setMuted(channel, false);
+      updateControls(channel);
+      updateGains();
+      if (channel === music) syncMusic();
+    };
+    channel.slider.onchange = () => {
+      write("pigeonVolume:" + channel.id, channel.slider.value);
+      if (channel === sound && level(sound)) {
+        unlock();
+        note(523);
+      }
+    };
+  }
+  updateGains();
+
+  function closeSettings(restoreFocus = false) {
+    if (settings.hidden) return false;
+    settings.hidden = true;
+    button.setAttribute("aria-expanded", "false");
+    if (restoreFocus) button.focus();
+    return true;
+  }
+
+  button.onclick = () => {
+    if (closeSettings(true)) return;
+    settings.hidden = false;
+    button.setAttribute("aria-expanded", "true");
+    music.slider.focus();
   };
-  sound.onclick = () => {
-    toggle(sound, sound.ariaPressed !== "true");
-    unlock();
-    if (effects) effects.gain.setTargetAtTime(sound.ariaPressed === "true" ? 1 : 0, context.currentTime, .006);
-    note(523);
-  };
+
+  dialog.addEventListener("pointerdown", event => {
+    if (settings.hidden || button.contains(event.target) || settings.contains(event.target)) return;
+    closeSettings();
+    // Um toque para recolher o painel não conta como tentativa na arena.
+    if (event.target.closest(".field")) {
+      event.preventDefault();
+      event.stopPropagation();
+      button.focus();
+    }
+  }, true);
+
   return {
+    closeSettings,
+    get adjusting() { return !settings.hidden; },
     start() {
       track.currentTime = 0;
       note(392);
@@ -202,6 +282,7 @@ function gameAudio() {
     warning() { note(294, 0, .085, .1); note(294, .14, .065, .1); },
     finish() { note(392); note(330, .13); note(262, .26, .1, .49); },
     play(active) {
+      closeSettings();
       playing = active;
       if (active) unlock();
       syncMusic();
@@ -372,6 +453,10 @@ function pigeonGame() {
     if (state !== "play") return;
     const dt = Math.max(0, (now - lastFrame) / 1000);
     lastFrame = now;
+    if (audio.adjusting) {
+      frame = requestAnimationFrame(tick);
+      return;
+    }
     wave.grace -= dt;
     if (wave.delay > 0) {
       wave.delay -= dt;
@@ -489,6 +574,7 @@ function pigeonGame() {
 
   // Somente um toque ou o botão principal do mouse pode disparar uma tentativa.
   field.addEventListener("pointerdown", e => {
+    if (audio.adjusting) return;
     if (state !== "play" || wave.delay > 0 || !e.isPrimary || e.button !== 0) return;
     if (e.pointerType !== "mouse" && e.pointerType !== "touch") return;
     e.preventDefault();
@@ -602,6 +688,7 @@ function pigeonGame() {
   });
   dialog.addEventListener("cancel", e => {
     e.preventDefault();
+    if (audio.closeSettings(true)) return;
     if (state === "play") pause();
     else if (state === "ranking") back();
     else exit();
