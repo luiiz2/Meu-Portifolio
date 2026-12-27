@@ -193,13 +193,12 @@ nav a[href="#contato"] .icon, .contact-link .icon,
   height: 100%;
   z-index: -1;
 }
-/* A máscara acompanha a mesma escala e posição da foto, inclusive em telas estreitas. */
+/* O retrato recortado acompanha a mesma escala e posição em todas as telas. */
 .photo {
   width: 100%;
   height: 100%;
   object-fit: contain;
   object-position: right bottom;
-  mask: url("img/recorte.svg") right bottom / contain no-repeat;
 }
 
 /* Índice e projetos */
@@ -252,7 +251,7 @@ footer a { margin-left: auto }
 @media (max-width: 1000px) {
   .hero { min-height: 515px; padding-block: 55px }
   .portrait { display: flex; align-items: center; height: 94%; width: 55%; right: -4% }
-  .photo { object-position: center; mask-position: center }
+  .photo { object-position: center }
   .buttons { gap: 12px }
   .bio .social { padding-left: 12px; gap: 0 }
   .bio .social a { width: 39px }
